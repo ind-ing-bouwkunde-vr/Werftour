@@ -25,6 +25,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 :root{
   --bg:#eef0f2; --panel:#ffffff; --line:#d5dade; --edge:#77848d; --fg:#1b2329; --muted:#5d6a74;
   --accent:#e2600c; --accent-fg:#ffffff; --accent-soft:#fde9dc; --glass:#fde9dc; --glass-fg:#1b2329; --focus:#1d5fd1;
+  --btn:#ffffff; --btn-hover:#f5f6f7; --btn-line:#c3cbd1; --track:#e4e8eb; --thumb:#ffffff; --accent-edge:#c95208;
   --ok:#2f7d4a; --bad:#c23b2a; --warn:#a85a00; --warn-soft:#fff1dc;
   --veil:rgba(15,20,24,.72);
   --f-display:Archivo,Arial,sans-serif; --f-body:Archivo,Arial,sans-serif; --f-mono:Archivo,Arial,sans-serif;
@@ -33,10 +34,12 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#12171b; --panel:#192026; --line:#2b353d; --edge:#73818b; --fg:#e7ecef; --muted:#93a1ab;
   --accent:#f07a2a; --accent-fg:#1a1006; --accent-soft:#3a2617; --glass:#3a2617; --glass-fg:#e7ecef; --focus:#8ab4ff;
+  --btn:#242d34; --btn-hover:#2e3942; --btn-line:#3c4852; --track:#10151a; --thumb:#34404a; --accent-edge:#ff9045;
   --ok:#5cc07e; --bad:#ef6a57; --warn:#f3b25c; --warn-soft:#3a2a12; --veil:rgba(5,8,10,.78); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12171b; --panel:#192026; --line:#2b353d; --edge:#73818b; --fg:#e7ecef; --muted:#93a1ab;
   --accent:#f07a2a; --accent-fg:#1a1006; --accent-soft:#3a2617; --glass:#3a2617; --glass-fg:#e7ecef; --focus:#8ab4ff;
+  --btn:#242d34; --btn-hover:#2e3942; --btn-line:#3c4852; --track:#10151a; --thumb:#34404a; --accent-edge:#ff9045;
   --ok:#5cc07e; --bad:#ef6a57; --warn:#f3b25c; --warn-soft:#3a2a12; --veil:rgba(5,8,10,.78); color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -514,6 +517,71 @@ main.viewing .bim{bottom:84px}
   .stage:has(.card.side:not([hidden])) .dock{display:none}
   .stage:has(.card.side:not([hidden])) .gbar p{display:none}
 }
+/* ---------- knoppen ---------- */
+[data-i]::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+[data-i].end{flex-direction:row-reverse}
+[data-i="play"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M8 5.200v13.600a1 1 0 0 0 1.500.900l11-6.800a1 1 0 0 0 0-1.700l-11-6.800A1 1 0 0 0 8 5.200z'/%3E%3C/svg%3E")}
+[data-i="pause"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'/%3E%3C/svg%3E")}
+[data-i="prev"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")}
+[data-i="next"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+[data-i="check"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+[data-i="back"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 5v5h5M4.600 10a8 8 0 1 1-.4 4'/%3E%3C/svg%3E")}
+[data-i="fwd"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M20 5v5h-5M19.400 10a8 8 0 1 0 .4 4'/%3E%3C/svg%3E")}
+[data-i="list"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01'/%3E%3C/svg%3E")}
+[data-i="sprev"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M5 5h2.500v14H5zM19 5.500v13L9 12z'/%3E%3C/svg%3E")}
+[data-i="snext"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M16.500 5H19v14h-2.500zM5 5.500v13L15 12z'/%3E%3C/svg%3E")}
+[data-i="close"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+[data-i="sound"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11'/%3E%3C/svg%3E")}
+[data-i="mute"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5'/%3E%3C/svg%3E")}
+[data-i="open"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.500 18.500v-13h6l2 2.500h8v3M3.500 18.500l3-7.500h15l-3 7.500z'/%3E%3C/svg%3E")}
+[data-i="export"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M12 15V4M8 7.500L12 3.500l4 4M5 13v6.500h14V13'/%3E%3C/svg%3E")}
+[data-i="vr"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 7.500h16a1.500 1.500 0 0 1 1.500 1.500v6a1.500 1.500 0 0 1-1.500 1.500h-4.200L13 14.300h-2L8.200 16.500H4A1.500 1.500 0 0 1 2.500 15V9A1.500 1.500 0 0 1 4 7.500z'/%3E%3C/svg%3E")}
+[data-i="panel"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 5h16v14H4zM9.500 5v14'/%3E%3C/svg%3E")}
+[data-i="trash"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 12.500h9l1-12.500M10.500 11v5M13.500 11v5'/%3E%3C/svg%3E")}
+[data-i="rec"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z'/%3E%3C/svg%3E")}
+[data-i="stop"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 7h10v10H7z'/%3E%3C/svg%3E")}
+[data-i="folder"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.500 18.500v-13h6l2 2.500h9v10.500z'/%3E%3C/svg%3E")}
+[data-i="eye"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.500 12S6 6 12 6s9.500 6 9.500 6-3.500 6-9.500 6-9.500-6-9.500-6zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z'/%3E%3C/svg%3E")}
+[data-i="shield"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M12 3.500l7.500 2.800v5.200c0 4.500-3 7.700-7.500 9-4.500-1.300-7.500-4.500-7.500-9V6.300zM9 12l2.200 2.200L15.200 10'/%3E%3C/svg%3E")}
+[data-i="again"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M17 3.500l3 3-3 3M4 11.500v-1a4 4 0 0 1 4-4h12M7 20.500l-3-3 3-3M20 12.500v1a4 4 0 0 1-4 4H4'/%3E%3C/svg%3E")}
+.btn,.gctl button,.gtop button,.vbtn,.bim button,.pad button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--btn-line);border-radius:8px;background:var(--btn);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(16,24,32,.08);transition:background .12s,border-color .12s,box-shadow .12s}
+.btn:hover,.gctl button:hover,.gtop button:hover,.vbtn:hover,.bim button:hover,.pad button:hover{background:var(--btn-hover);border-color:var(--edge)}
+.btn:active,.gctl button:active,.vbtn:active{box-shadow:none;transform:translateY(1px)}
+.btn.primary,.gctl button.primary,.vbtn.main,.dock .gstart{background:var(--accent);border-color:var(--accent-edge);color:var(--accent-fg);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 3px rgba(120,50,5,.3);border-radius:8px}
+.btn.primary:hover,.gctl button.primary:hover,.vbtn.main:hover,.dock .gstart:hover{background:var(--accent-edge);border-color:var(--accent-edge);filter:none}
+.btn.primary:disabled{background:var(--line);border-color:transparent;color:var(--muted);box-shadow:none}
+.btn:disabled,.gctl button:disabled{box-shadow:none;transform:none}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel))}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none;text-decoration:none;color:var(--muted);padding-inline:10px}
+.btn.ghost:hover{background:var(--btn-hover);color:var(--fg)}
+.btn.ghost.danger,.btn.ghost.danger:hover{color:var(--bad)}
+.btn.small [data-i]::before,.btn.small[data-i]::before{width:16px;height:16px}
+.gtop button{border-color:transparent;box-shadow:none;background:transparent;width:40px;padding:0;color:var(--muted)}
+.vbtn{padding:4px 12px}
+#panelBtn[aria-pressed="true"]{background:var(--glass);border-color:transparent;box-shadow:none;color:var(--glass-fg)}
+.seg,.viewseg{border:0;border-radius:9px;background:var(--track);padding:3px;gap:2px;overflow:visible}
+.seg button,.viewseg button{min-height:34px;padding:4px 14px;border-radius:6px;color:var(--muted);font-weight:600}
+.seg button:hover,.viewseg button:hover{color:var(--fg)}
+.seg button[aria-pressed="true"],.viewseg button[aria-pressed="true"]{background:var(--thumb);color:var(--fg);box-shadow:0 1px 3px rgba(16,24,32,.2)}
+.rail button{display:flex;align-items:center;gap:11px;border-radius:8px}
+.rail button[aria-current]::before{background:var(--accent)}
+.rail .ropen{justify-content:center;border:1px solid var(--btn-line);background:var(--btn);box-shadow:0 1px 2px rgba(16,24,32,.08)}
+.rail .ropen:hover{background:var(--btn-hover);border-color:var(--edge)}
+.tile{border-radius:10px;box-shadow:0 1px 2px rgba(16,24,32,.06);transition:border-color .12s,box-shadow .12s}
+.tile:hover{border-color:var(--accent);box-shadow:0 3px 12px rgba(16,24,32,.12)}
+.plist,.drophint{border-radius:10px}
+.dock{border-radius:12px;box-shadow:0 3px 14px rgba(16,24,32,.2)}
+.dock button{display:inline-flex;align-items:center;gap:8px;border-radius:8px}
+.dock .sidebtn{text-decoration:none}
+.gbar,.vbar{border-radius:12px;box-shadow:0 3px 14px rgba(16,24,32,.2)}
+.opt{border-radius:8px;border-color:var(--btn-line);transition:background .12s,border-color .12s}
+.opt:hover:not(:disabled):not([aria-pressed="true"]){border-color:var(--accent);background:var(--btn-hover)}
+.card>div{border-radius:12px}
+@media (max-width:1300px){#vMute{font-size:0;gap:0;width:40px;padding:0}}
+.vbig{display:grid;place-items:center;padding:0 0 0 4px;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:background .12s}
+.vbig[hidden]{display:none}.vbig::before{width:38px;height:38px}.vbig:hover{background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.btn,.tile,.opt,.vbtn,.gctl button{transition:none}.btn:active,.gctl button:active,.vbtn:active{transform:none}}
 </style>
 
 </head>
@@ -522,7 +590,7 @@ main.viewing .bim{bottom:84px}
   <header class="top">
     <button class="brand" id="homeBtn" title="Naar het startscherm"><i></i>Werftour<span class="back" id="homeBack" hidden>· startscherm</span></button>
     <div class="apptools" id="appTools" hidden>
-      <button class="btn" id="panelBtn" aria-controls="side" title="Zijpaneel tonen of verbergen">Zijpaneel</button>
+      <button class="btn" id="panelBtn" data-i="panel" aria-controls="side" title="Zijpaneel tonen of verbergen">Zijpaneel</button>
       <span class="kindchip" id="kindChip"></span>
       <input id="tourTitle" aria-label="Naam van het project" value="">
       <span class="save" id="saveState"></span>
@@ -532,9 +600,9 @@ main.viewing .bim{bottom:84px}
         <button id="modeEdit" aria-pressed="false">Bewerken</button>
       </div>
       <div class="tools">
-        <button class="btn" id="questBtn" title="Stuur deze tour naar een VR-bril met een QR-code">Naar VR-bril</button>
-        <button class="btn" id="vrBtn" hidden title="Start de VR-weergave (alleen in de browser van een VR-bril)">Start VR</button>
-        <button class="btn" id="exportBtn" data-edit title="Eén bestand voor de VR-bril én je back-up">Exporteren</button>
+        <button class="btn" id="questBtn" data-i="vr" title="Stuur deze tour naar een VR-bril met een QR-code">Naar VR-bril</button>
+        <button class="btn" id="vrBtn" data-i="vr" hidden title="Start de VR-weergave (alleen in de browser van een VR-bril)">Start VR</button>
+        <button class="btn" id="exportBtn" data-i="export" data-edit title="Eén bestand voor de VR-bril én je back-up">Exporteren</button>
       </div>
     </div>
   </header>
@@ -543,10 +611,10 @@ main.viewing .bim{bottom:84px}
     <div class="home-in">
       <nav class="rail" aria-label="Startscherm">
         <div class="rbrand">Werftour</div>
-        <button data-pane="projecten" aria-current="true">Projecten</button>
-        <button data-pane="voorbeelden">Voorbeelden</button>
-        <button data-pane="veiligheid">Veiligheid in VR</button>
-        <button class="ropen" id="openFileBtn">Bestand openen…</button>
+        <button data-pane="projecten" data-i="folder" aria-current="true">Projecten</button>
+        <button data-pane="voorbeelden" data-i="eye">Voorbeelden</button>
+        <button data-pane="veiligheid" data-i="shield">Veiligheid in VR</button>
+        <button class="ropen" id="openFileBtn" data-i="open">Bestand openen…</button>
       </nav>
       <div class="panes">
         <section class="pane" id="pane-projecten">
@@ -607,7 +675,7 @@ main.viewing .bim{bottom:84px}
       </section>
       <section class="sec" id="guideSec">
         <h2><span class="sh"><span class="sn" id="snGuide"></span><span id="guideHead">Rondleiding</span></span> <span class="coord" id="stepCount"></span></h2>
-        <button class="btn primary" id="guideStartBtn">▶ Start de rondleiding</button>
+        <button class="btn primary" id="guideStartBtn" data-i="play">Start de rondleiding</button>
         <p class="hint" id="guideHint"></p>
         <div class="hs-list" id="stepList"></div>
         <div class="col" data-edit id="guideTools">
@@ -669,7 +737,7 @@ main.viewing .bim{bottom:84px}
           <select id="hsCorrect" hidden><option value="0">A</option><option value="1">B</option><option value="2">C</option></select>
           <label class="f">Uitleg na het antwoorden<textarea id="hsExpl" rows="2"></textarea></label>
         </div>
-        <div id="fMedia" class="col"><p class="hint" id="hsMediaState"></p><div class="row"><button class="btn small" id="hsMediaBtn">Bestand kiezen</button><button class="btn small" id="hsRec">● Opnemen</button><span id="hsMediaDelWrap"></span><input type="file" id="hsMediaFile"></div></div>
+        <div id="fMedia" class="col"><p class="hint" id="hsMediaState"></p><div class="row"><button class="btn small" id="hsMediaBtn">Bestand kiezen</button><button class="btn small" id="hsRec">Opnemen</button><span id="hsMediaDelWrap"></span><input type="file" id="hsMediaFile"></div></div>
         <div id="fWeb" class="col"><label class="f">Webadres<input id="hsUrl" type="url" placeholder="https://"></label></div>
         <div class="row"><button class="btn small" id="hsMove">Verplaats</button><span id="delHsWrap"></span></div>
       </section>
@@ -680,9 +748,9 @@ main.viewing .bim{bottom:84px}
         <label class="f">Wijs naar icoontje<select id="stHs"></select></label>
         <label class="chk"><input type="checkbox" id="stOpen"> Open dat icoontje automatisch</label>
         <div class="grp"><span class="gl">Beeld</span>
-          <div class="row"><button class="btn small" id="stRecapture">Huidig beeld gebruiken</button><button class="btn small" id="stPreview">▶ Bekijk deze stap</button></div></div>
+          <div class="row"><button class="btn small" id="stRecapture">Huidig beeld gebruiken</button><button class="btn small" id="stPreview" data-i="play">Bekijk deze stap</button></div></div>
         <div class="grp"><span class="gl">Audio</span><p class="hint" id="stAudioState"></p>
-          <div class="row"><button class="btn small" id="stRec">● Opnemen</button><button class="btn small" id="stTts">Inspreken met stem</button><button class="btn small" id="stAudioBtn">Bestand kiezen</button><button class="btn small" id="stListen">▶ Beluister</button><span id="stAudioDelWrap"></span><input type="file" id="stAudioFile" accept="audio/*"></div></div>
+          <div class="row"><button class="btn small" id="stRec" data-i="rec">Opnemen</button><button class="btn small" id="stTts">Inspreken met stem</button><button class="btn small" id="stAudioBtn">Bestand kiezen</button><button class="btn small" id="stListen" data-i="play">Beluister</button><span id="stAudioDelWrap"></span><input type="file" id="stAudioFile" accept="audio/*"></div></div>
         <div class="grp grp-end"><span class="row"><button class="btn small" id="stUp" aria-label="Stap omhoog" title="Stap omhoog">↑</button><button class="btn small" id="stDown" aria-label="Stap omlaag" title="Stap omlaag">↓</button></span><span id="stDelWrap"></span></div>
       </section>
       <section class="sec" id="finishSec" data-edit hidden>
@@ -708,32 +776,32 @@ main.viewing .bim{bottom:84px}
       <div class="bim" id="bim" hidden><span class="ty" id="bimType"></span><b id="bimName"></b><span id="bimObj"></span><span class="gid" id="bimGid"></span><button id="bimClose">Sluiten</button></div>
       <div class="pad" id="pad" hidden>
         <button class="up" data-k="KeyW" aria-label="Vooruit">▲</button>
-        <button data-k="ArrowLeft" aria-label="Draai links">↺</button>
+        <button data-k="ArrowLeft" aria-label="Draai links" data-i="back"></button>
         <button data-k="KeyS" aria-label="Achteruit">▼</button>
-        <button data-k="ArrowRight" aria-label="Draai rechts">↻</button>
+        <button data-k="ArrowRight" aria-label="Draai rechts" data-i="fwd"></button>
       </div>
       <div class="editbar" id="editbar" hidden></div>
-      <nav class="dock" id="dock" aria-label="Haltes" hidden><button class="gstart" id="gStart" hidden></button><div class="halts" id="halts"></div><button class="again" id="againBtn" hidden></button><button class="sidebtn" id="sideBtn" aria-controls="side"></button></nav>
+      <nav class="dock" id="dock" aria-label="Haltes" hidden><button class="gstart" id="gStart" data-i="play" hidden></button><div class="halts" id="halts"></div><button class="again" id="againBtn" data-i="again" hidden></button><button class="sidebtn" id="sideBtn" data-i="panel" aria-controls="side"></button></nav>
       <div class="garrow" id="gArrow" hidden><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#f07a2a"/><path d="M14 23h16M24 15l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kijk hierheen</span></div>
       <div class="gbar" id="gBar" hidden>
-        <div class="gtop"><span class="gstep" id="gStep"></span><b id="gTitle"></b><button id="gClose" aria-label="Rondleiding stoppen">✕</button></div>
+        <div class="gtop"><span class="gstep" id="gStep"></span><b id="gTitle"></b><button id="gClose" data-i="close" aria-label="Rondleiding stoppen"></button></div>
         <p id="gText"></p>
-        <div class="gctl"><button id="gPrev">◀ Vorige</button><button id="gPlay"></button><button id="gNext" class="primary"></button><label><input type="checkbox" id="gAuto"> automatisch verder</label></div>
+        <div class="gctl"><button id="gPrev" data-i="prev">Vorige</button><button id="gPlay" data-i="play"></button><button id="gNext" data-i="next" class="end primary"></button><label><input type="checkbox" id="gAuto"> automatisch verder</label></div>
         <div class="gprog"><i id="gProg"></i></div>
       </div>
       <div class="vbar" id="vbar" hidden>
-        <button class="vbtn main" id="vPlay" aria-label="Afspelen">▶</button>
-        <button class="vbtn" id="vBack" aria-label="10 seconden terug">↺ 10 s</button>
+        <button class="vbtn main" id="vPlay" data-i="play" aria-label="Afspelen"></button>
+        <button class="vbtn" id="vBack" data-i="back" aria-label="10 seconden terug">10 s</button>
         <span class="vtime" id="vTime">0:00 / 0:00</span>
         <div class="vtrack"><input type="range" id="vSeek" min="0" max="1" step="0.1" value="0" aria-label="Tijdlijn"><div class="vticks" id="vTicks"></div></div>
         <span class="vpart" id="vPart"></span>
-        <button class="vbtn" id="vChPrev" hidden aria-label="Vorig hoofdstuk" title="Vorig hoofdstuk">⏮</button>
-        <span class="vchwrap" id="vChWrap" hidden><button class="vbtn" id="vChBtn" aria-haspopup="true">☰ Hoofdstukken</button><div class="vchmenu" id="vChMenu" hidden></div></span>
-        <button class="vbtn" id="vChNext" hidden aria-label="Volgend hoofdstuk" title="Volgend hoofdstuk">⏭</button>
-        <button class="vbtn" id="vMute">Dempen</button>
-        <button class="vbtn" id="vNext" hidden>Volgend deel ▶</button>
+        <button class="vbtn" id="vChPrev" data-i="sprev" hidden aria-label="Vorig hoofdstuk" title="Vorig hoofdstuk"></button>
+        <span class="vchwrap" id="vChWrap" hidden><button class="vbtn" id="vChBtn" data-i="list" aria-haspopup="true">Hoofdstukken</button><div class="vchmenu" id="vChMenu" hidden></div></span>
+        <button class="vbtn" id="vChNext" data-i="snext" hidden aria-label="Volgend hoofdstuk" title="Volgend hoofdstuk"></button>
+        <button class="vbtn" id="vMute" data-i="sound">Dempen</button>
+        <button class="end vbtn" id="vNext" data-i="next" hidden>Volgend deel</button>
       </div>
-      <button class="vbig" id="vBig" hidden aria-label="Video afspelen">▶</button>
+      <button class="vbig" id="vBig" data-i="play" hidden aria-label="Video afspelen"></button>
       <div class="vrbig" id="vrBig" hidden></div>
       <div class="samenbar" id="samenBar" hidden></div>
       <div class="empty" id="empty" hidden></div>
@@ -1681,7 +1749,7 @@ function renderEditor() {
     $("#hsMediaState").textContent = h.media ? `Gekozen: ${h.mediaName || m.what} (${fmtMB(h.media.length * 0.75)})` : `Nog geen ${m.what} gekozen.` + (ty === "video" ? " Houd video's kort (max. ± 1 minuut) om het bestand licht te houden." : "");
     $("#hsMediaBtn").textContent = h.media ? "Ander bestand" : `${m.what[0].toUpperCase() + m.what.slice(1)} kiezen`;
     $("#hsRec").hidden = ty !== "audio";
-    $("#hsRec").textContent = rec && rec.owner === h ? "■ Stop opname" : "● Opnemen"; $("#hsRec").classList.toggle("rec", !!(rec && rec.owner === h));
+    $("#hsRec").textContent = rec && rec.owner === h ? "Stop opname" : "Opnemen"; $("#hsRec").dataset.i = rec && rec.owner === h ? "stop" : "rec"; $("#hsRec").classList.toggle("rec", !!(rec && rec.owner === h));
     $("#hsMediaDelWrap").innerHTML = h.media ? '<button class="btn small danger" id="hsMediaDel">Bestand weg</button>' : "";
     if (h.media) $("#hsMediaDel").onclick = () => { delete h.media; delete h.mediaName; save(); render(); };
   }
@@ -2098,7 +2166,7 @@ async function renderHome() {
   if (!metas.length) { el.innerHTML = '<div class="pempty">Nog geen projecten. Kies hierboven wat je wil maken, of bekijk eerst een voorbeeld.</div>'; return; }
   for (const m of metas) {
     const row = document.createElement("div"); row.className = "prow";
-    row.innerHTML = `${m.thumb ? '<img class="th" alt="">' : `<span class="th">${$("#" + ({ bim: "newBim", video: "newVideo" }[m.kind] || "newTour") + " svg").outerHTML}</span>`}<div style="min-width:0"><b></b><small></small></div><div class="acts"><button class="btn small primary">Openen</button><span class="dw"><button class="btn small danger">Verwijderen</button></span></div>`;
+    row.innerHTML = `${m.thumb ? '<img class="th" alt="">' : `<span class="th">${$("#" + ({ bim: "newBim", video: "newVideo" }[m.kind] || "newTour") + " svg").outerHTML}</span>`}<div style="min-width:0"><b></b><small></small></div><div class="acts"><button class="btn small primary">Openen</button><span class="dw"><button class="btn small ghost danger" data-i="trash">Verwijderen</button></span></div>`;
     if (m.thumb) row.querySelector("img").src = m.thumb;
     row.querySelector("b").textContent = m.name || "Zonder naam";
     const unit = m.kind === "bim" ? (m.scenes === 1 ? "model" : "modellen") : m.kind === "video" ? (m.scenes === 1 ? "video" : "video's") : "standpunten";
@@ -2590,7 +2658,7 @@ function renderChapEditor() {
   list.innerHTML = "";
   cs.forEach((c, i) => {
     const r = document.createElement("div"); r.className = "chrow";
-    r.innerHTML = `<input class="tm" aria-label="Tijdstip (m:ss)"><input aria-label="Titel van het hoofdstuk" placeholder="Hoofdstuk ${i + 1}"><button class="btn small" title="Hierheen springen">▶</button><button class="btn small danger" title="Hoofdstuk verwijderen">✕</button>`;
+    r.innerHTML = `<input class="tm" aria-label="Tijdstip (m:ss)"><input aria-label="Titel van het hoofdstuk" placeholder="Hoofdstuk ${i + 1}"><button class="btn small" title="Hierheen springen" aria-label="Hierheen springen" data-i="play"></button><button class="btn small ghost danger" title="Hoofdstuk verwijderen" data-i="close"></button>`;
     const [tm, ti] = r.querySelectorAll("input"), [pl, del] = r.querySelectorAll("button");
     tm.value = fmtT(c.t); ti.value = c.title || "";
     tm.onchange = () => { const v = parseT(tm.value); if (v != null && isFinite(v)) { c.t = clamp(v, 0, vid.duration || cur.duration || v); save(); } renderChapEditor(); renderVbar(); };
@@ -2623,8 +2691,8 @@ function renderVbar() {
   $("#vbar").hidden = !on; stage.classList.toggle("hasvbar", on);
   $("#vBig").hidden = !on || mode === "edit" || !vid.paused || !$("#card").hidden || guide.on;
   if (!on) return;
-  $("#vPlay").textContent = vid.paused ? "▶" : "❚❚"; $("#vPlay").setAttribute("aria-label", vid.paused ? "Afspelen" : "Pauzeren");
-  $("#vMute").textContent = vid.muted ? "Geluid aan" : "Dempen";
+  $("#vPlay").dataset.i = vid.paused ? "play" : "pause"; $("#vPlay").setAttribute("aria-label", vid.paused ? "Afspelen" : "Pauzeren");
+  $("#vMute").textContent = vid.muted ? "Geluid aan" : "Dempen"; $("#vMute").dataset.i = vid.muted ? "sound" : "mute";
   const d = vid.duration || cur.duration || 0; $("#vSeek").max = d || 1;
   const parts = tour.scenes.filter(isVideo), i = tour.scenes.indexOf(cur), next = tour.scenes.slice(i + 1).find(isVideo);
   const cs = chapters(cur);
@@ -2786,9 +2854,9 @@ function renderGuideBar() {
   $("#gTitle").textContent = s.title || "";
   $("#gText").textContent = s.text || "";
   $("#gPrev").disabled = guide.i === 0;
-  $("#gNext").textContent = guide.i === r.length - 1 ? "Afronden ✓" : "Volgende ▶";
+  $("#gNext").textContent = guide.i === r.length - 1 ? "Afronden" : "Volgende"; $("#gNext").dataset.i = guide.i === r.length - 1 ? "check" : "next";
   $("#gPlay").hidden = !(s.audio || (tour.tts !== false && hasTTS && s.text));
-  $("#gPlay").textContent = guide.playing ? "❚❚ Pauze" : "▶ Beluister";
+  $("#gPlay").textContent = guide.playing ? "Pauze" : "Beluister"; $("#gPlay").dataset.i = guide.playing ? "pause" : "play";
   $("#gAuto").checked = tour.guideAuto !== false;
   $("#gProg").style.width = ((guide.i + 1) / r.length * 100) + "%";
 }
@@ -2817,7 +2885,7 @@ function updateArrow() {
 }
 function showWelcome() {
   const b = $("#cardBody");
-  b.innerHTML = `<h3></h3><p></p><p class="hint">Zet je geluid aan: bij elke stap hoor je uitleg. Je kan altijd stoppen en zelf verder verkennen.</p><div class="row"><button class="btn primary" id="wStart">▶ Start de rondleiding</button><button class="btn" id="wSelf">Zelf verkennen</button></div>`;
+  b.innerHTML = `<h3></h3><p></p><p class="hint">Zet je geluid aan: bij elke stap hoor je uitleg. Je kan altijd stoppen en zelf verder verkennen.</p><div class="row"><button class="btn primary" id="wStart" data-i="play">Start de rondleiding</button><button class="btn" id="wSelf">Zelf verkennen</button></div>`;
   b.querySelector("h3").textContent = tour.title || "Rondleiding";
   b.querySelector("p").textContent = `Een begeleide tocht van ${route().length} ${route().length === 1 ? "stap" : "stappen"} langs ${new Set(route().map(s => s.scene)).size} ${isBim() ? "plaatsen" : "standpunten"}.`;
   $("#wStart").onclick = () => { closeCard(); startGuide(0); };
@@ -3100,7 +3168,7 @@ function renderGuideSide() {
   sel.value = s.hotspot || "";
   $("#stOpen").checked = !!s.open; $("#stOpen").disabled = !s.hotspot;
   $("#stAudioState").textContent = s.audio && s.audioAuto ? `Ingesproken door de voorleesstem (${fmtMB(s.audio.length * 0.75)}).` : s.audio ? `Ingesproken opname (${fmtMB(s.audio.length * 0.75)}).` : (tour.tts !== false ? "Geen opname: de tekst wordt voorgelezen door de browser." : "Geen opname: de tekst verschijnt enkel als ondertitel.");
-  $("#stRec").textContent = rec && rec.owner === s ? "■ Stop opname" : "● Opnemen"; $("#stRec").classList.toggle("rec", !!(rec && rec.owner === s));
+  $("#stRec").textContent = rec && rec.owner === s ? "Stop opname" : "Opnemen"; $("#stRec").dataset.i = rec && rec.owner === s ? "stop" : "rec"; $("#stRec").classList.toggle("rec", !!(rec && rec.owner === s));
   $("#stAudioDelWrap").innerHTML = s.audio ? '<button class="btn small danger" id="stAudioDel">Opname weg</button>' : "";
   if (s.audio) $("#stAudioDel").onclick = () => { delete s.audio; save(); render(); };
   $("#stUp").disabled = idx === 0; $("#stDown").disabled = idx === r.length - 1;
@@ -3714,7 +3782,7 @@ async function openReceived(id) {
 function showStartVR() {
   const el = $("#vrBig"); el.innerHTML = "";
   const add = (label, cls, fn) => { const b = document.createElement("button"); b.textContent = label; if (cls) b.className = cls; b.onclick = fn; el.appendChild(b); };
-  add("▶ Start in VR", "", () => { el.hidden = true; enterVR(); });
+  add("Start in VR", "", () => { el.hidden = true; enterVR(); });
   if (route().length && !samen.on) add("Start in VR met rondleiding", "alt", async () => { el.hidden = true; closeCard(); startGuide(0); enterVR(); });
   el.hidden = false; closeCard(); renderGuideBar();
 }
