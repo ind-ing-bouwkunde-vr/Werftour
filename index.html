@@ -484,7 +484,7 @@ main.viewing .bim{bottom:84px}
 .vrbig button{border-radius:4px}
 .vbig{border:0}
 /* vraagkaart */
-.stage:has(.card:not([hidden])) .vbig{display:none}
+.stage:has(.card:not([hidden],.leaving)) .vbig{display:none}
 .card>div{padding:24px 24px 22px;border-radius:6px}
 .card h3{font-size:26px;line-height:1.12;font-weight:700}
 .card p{font-size:16px;line-height:1.5}
@@ -501,7 +501,7 @@ main.viewing .bim{bottom:84px}
 .sure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sure .opt{text-align:center;padding:8px 4px;min-height:44px}
 .fb{font-size:20px!important;line-height:1.3!important}
-.stage:has(.card.side:not([hidden])) .dock{max-width:calc(100% - min(400px,42%) - 36px)}
+.stage:has(.card.side:not([hidden],.leaving)) .dock{max-width:calc(100% - min(400px,42%) - 36px)}
 .stage.guiding .card.side{bottom:calc(var(--gb,150px) + 28px)}
 @media (min-width:1120px){.gbar{left:12px;bottom:12px;transform:none}.stage.guiding .card.side{bottom:12px}main.sideopen .stage.guiding .card.side{bottom:calc(var(--gb,150px) + 28px)}}
 @media (max-width:760px){
@@ -514,8 +514,8 @@ main.viewing .bim{bottom:84px}
   .card>div{padding:18px 18px 16px;gap:10px}
   .card h3{font-size:22px}
   .opt{min-height:44px;padding:8px 14px}
-  .stage:has(.card.side:not([hidden])) .dock{display:none}
-  .stage:has(.card.side:not([hidden])) .gbar p{display:none}
+  .stage:has(.card.side:not([hidden],.leaving)) .dock{display:none}
+  .stage:has(.card.side:not([hidden],.leaving)) .gbar p{display:none}
 }
 /* ---------- knoppen ---------- */
 [data-i]::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -583,13 +583,84 @@ main.viewing .bim{bottom:84px}
 .vbig{display:grid;place-items:center;padding:0 0 0 4px;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:background .12s}
 .vbig[hidden]{display:none}.vbig::before{width:38px;height:38px}.vbig:hover{background:var(--accent)}
 @media (prefers-reduced-motion:reduce){.btn,.tile,.opt,.vbtn,.gctl button{transition:none}.btn:active,.gctl button:active,.vbtn:active{transform:none}}
+/* ---------- beweging: veren voor wat je aanraakt, korte overgangen voor wat verandert ---------- */
+:root{--spring:cubic-bezier(.3,1.35,.5,1);--soft:cubic-bezier(.2,.9,.3,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.089,0.292,0.531,0.751,0.925,1.041,1.105,1.126,1.118,1.094,1.064,1.035,1.012,0.997,0.988,0.984,0.985,0.988,0.991,0.995,0.998,1,1.001,1.002,1.002,1);--soft:linear(0,0.039,0.131,0.247,0.367,0.482,0.586,0.675,0.75,0.811,0.86,0.898,0.927,0.949,0.965,0.977,0.986,0.992,0.996,0.998,1,1.001,1.001,1.002,1.002,1.001,1)}}
+@keyframes rise{from{opacity:0;translate:0 14px}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes growin{from{opacity:0;transform:scale(.92) translateY(10px)}}
+@keyframes fromright{from{opacity:0;transform:translateX(56px)}}
+@keyframes frombelow{from{transform:translateY(105%)}}
+@keyframes fromleft{from{opacity:0;transform:translateX(-32px)}}
+@keyframes enter{from{opacity:0;transform:scale(.985)}}
+@keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+@keyframes bump{35%{transform:scale(1.035)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes nod{30%{transform:rotate(-7deg) scale(1.06)}65%{transform:rotate(4deg) scale(1.03)}}
+.btn,.gctl button,.gtop button,.vbtn,.bim button,.pad button,.tile,.opt,.dock button,.rail button,.vbig{transition:transform .5s var(--spring),background .15s,border-color .15s,box-shadow .2s,color .15s}
+.btn:active,.gctl button:active,.gtop button:active,.vbtn:active,.bim button:active,.pad button:active,.dock button:active,.rail button:active{transform:scale(.95);transition-duration:.08s}
+.opt:active:not(:disabled),.tile:active{transform:scale(.98)!important;transition-duration:.08s}
+.vbig:hover{transform:translate(-50%,-50%) scale(1.07)}.vbig:active{transform:translate(-50%,-50%) scale(.93);transition-duration:.08s}
+.vbig:not([hidden]){animation:fade .25s}
+[data-i]::before{transition:transform .5s var(--spring)}
+#gNext:hover::before,#vNext:hover::before{transform:translateX(3px)}#gPrev:hover::before{transform:translateX(-3px)}
+#exportBtn:hover::before{transform:translateY(-2px)}#vBack:hover::before,#againBtn:hover::before{transform:rotate(-40deg)}
+.tile:hover{transform:translateY(-3px)}
+.tile .ic{transition:transform .6s var(--spring)}.tile:hover .ic{transform:scale(1.14) rotate(-3deg)}
+.tile.big{overflow:hidden}.tile.big img{transition:transform .9s var(--soft)}.tile.big:hover img{transform:scale(1.05)}
+/* schermen */
+.pane:not([hidden])>*{animation:rise .55s var(--soft) backwards}
+.pane:not([hidden])>:nth-child(2){animation-delay:.04s}.pane:not([hidden])>:nth-child(3){animation-delay:.08s}.pane:not([hidden])>:nth-child(4){animation-delay:.12s}.pane:not([hidden])>:nth-child(5){animation-delay:.16s}
+.pane .tile{animation:growin .6s var(--spring) backwards}.pane .tile:nth-child(2){animation-delay:.06s}.pane .tile:nth-child(3){animation-delay:.12s}
+#main:not([hidden]){animation:enter .4s var(--soft)}
+main.sideopen aside{animation:fromleft .45s var(--soft)}
+.home.drag .drophint{transform:scale(1.015)}.drophint{transition:transform .5s var(--spring),border-color .15s}
+.rail{position:relative}
+.rail button{position:relative}
+.rail .pill{position:absolute;left:0;top:0;border-radius:8px;background:var(--glass);transition:transform .55s var(--spring),width .3s var(--soft),height .3s var(--soft)}
+.rail .pill~button[aria-current]{background:transparent}
+.seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;gap:0}.viewseg{position:absolute}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:6px;background:var(--thumb);box-shadow:0 1px 3px rgba(16,24,32,.2);transition:transform .5s var(--spring)}
+.seg:has(button:nth-child(2)[aria-pressed="true"])::before{transform:translateX(100%)}
+.seg button{position:relative}.seg button[aria-pressed="true"],.viewseg button[aria-pressed="true"]{background:transparent;box-shadow:none}
+/* logo */
+.rbrand .logo path{stroke-dasharray:1;animation:draw .9s .1s cubic-bezier(.5,0,.2,1) backwards}
+.rbrand .logo path:last-child{animation-delay:.35s}
+.brand:hover:not(:disabled) .logo,.rbrand:hover .logo{animation:nod .6s var(--soft)}
+/* kaarten en balken */
+.card:not(.side){animation:fade .2s}.card:not(.side)>#cardBody{animation:growin .5s var(--spring)}
+.card.side{animation:fromright .55s var(--spring)}
+.card .opt{animation:rise .45s var(--soft) backwards}.card .opt:nth-child(2){animation-delay:.05s}.card .opt:nth-child(3){animation-delay:.1s}
+.card .opt.ok{animation:bump .5s var(--soft)}.card .opt.bad{animation:shake .42s ease-out}
+.fb{animation:rise .45s .08s var(--soft) backwards}
+.gbar:not([hidden]),.vbar:not([hidden]),.dock:not([hidden]){animation:rise .5s var(--soft)}
+.again:not([hidden]){animation:pop .55s var(--spring)}
+.score:not([hidden]){animation:rise .5s var(--spring)}
+.toast:not([hidden]){animation:toastin .5s var(--spring)}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,24px)}}
+.gprog i,.bar i{transition:width .7s var(--soft)}
+.mk .dot{transition:transform .5s var(--spring)}
+.mk.in .dot{animation:pop .6s var(--spring) backwards;animation-delay:var(--d,0s)}
+.mk.in .lbl{animation:rise .5s var(--soft) backwards;animation-delay:calc(var(--d,0s) + .08s)}
+.still{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#markers{z-index:2}
+.grab{display:none}
+@media (max-width:640px){
+  .card.side{animation:frombelow .5s var(--soft)}
+  .card.side .grab{display:block;position:absolute;left:0;right:0;top:0;height:26px;z-index:2;pointer-events:auto;touch-action:none;cursor:grab}
+  .card.side .grab::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--edge);opacity:.6}
+  .card.side>#cardBody{padding-top:28px}
+}
+.gbar,.gbar *{touch-action:pan-y}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <button class="brand" id="homeBtn" title="Naar het startscherm"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#e2600c"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 134Q256 190 432 134M80 378Q256 322 432 378" stroke="#ffc9a8" stroke-width="30"/><path d="M80 134L168 352L256 162L344 352L432 134" stroke="#fff" stroke-width="46"/></g></g></svg>Werftour<span class="back" id="homeBack" hidden>· startscherm</span></button>
+    <button class="brand" id="homeBtn" title="Naar het startscherm"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#e2600c"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M80 134Q256 190 432 134" stroke="#ffc9a8" stroke-width="30"/><path pathLength="1" d="M80 378Q256 322 432 378" stroke="#ffc9a8" stroke-width="30"/><path pathLength="1" d="M80 134L168 352L256 162L344 352L432 134" stroke="#fff" stroke-width="46"/></g></g></svg>Werftour<span class="back" id="homeBack" hidden>· startscherm</span></button>
     <div class="apptools" id="appTools" hidden>
       <button class="btn" id="panelBtn" data-i="panel" aria-controls="side" title="Zijpaneel tonen of verbergen">Zijpaneel</button>
       <span class="kindchip" id="kindChip"></span>
@@ -611,7 +682,7 @@ main.viewing .bim{bottom:84px}
   <div class="home" id="home" hidden>
     <div class="home-in">
       <nav class="rail" aria-label="Startscherm">
-        <div class="rbrand"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#e2600c"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 134Q256 190 432 134M80 378Q256 322 432 378" stroke="#ffc9a8" stroke-width="30"/><path d="M80 134L168 352L256 162L344 352L432 134" stroke="#fff" stroke-width="46"/></g></g></svg>Werftour</div>
+        <div class="rbrand"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#e2600c"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M80 134Q256 190 432 134" stroke="#ffc9a8" stroke-width="30"/><path pathLength="1" d="M80 378Q256 322 432 378" stroke="#ffc9a8" stroke-width="30"/><path pathLength="1" d="M80 134L168 352L256 162L344 352L432 134" stroke="#fff" stroke-width="46"/></g></g></svg>Werftour</div>
         <button data-pane="projecten" data-i="folder" aria-current="true">Projecten</button>
         <button data-pane="voorbeelden" data-i="eye">Voorbeelden</button>
         <button data-pane="veiligheid" data-i="shield">Veiligheid in VR</button>
@@ -808,7 +879,7 @@ main.viewing .bim{bottom:84px}
       <div class="empty" id="empty" hidden></div>
       <div class="pin" id="pin" hidden></div>
       <div class="picker" id="picker" hidden></div>
-      <div class="card" id="card" hidden><div id="cardBody"></div></div>
+      <div class="card" id="card" hidden><span class="grab" id="cardGrab" aria-hidden="true"></span><div id="cardBody"></div></div>
     </div>
   </main>
 </div>
@@ -1053,10 +1124,21 @@ function clearStage() {
   stopVideo();
   cur = null; M = null; modelRoot.clear(); sphere.visible = false; world.background = DARK; xrGroup.clear(); view = "pano";
 }
+/* a still of the current view; it moves towards you and fades while the next place appears behind it */
+function sceneGhost() {
+  stage.querySelectorAll(".still").forEach(g => g.remove());
+  const c = document.createElement("canvas"); c.className = "still"; c.width = canvas.width; c.height = canvas.height;
+  renderer.render(world, camera); c.getContext("2d").drawImage(canvas, 0, 0); canvas.after(c); return c;
+}
 async function go(id, keepView) {
   const f = renderer.xr.isPresenting && cur && id !== cur.id;
   if (f) await fadeOut();
-  try { return await goInner(id, keepView); } finally { if (f) fadeIn(); }
+  const ghost = !f && cur && id !== cur.id && screen === "app" && !calm() ? sceneGhost() : null;
+  if (ghost) stopGlide();
+  try { return await goInner(id, keepView); } finally {
+    if (f) fadeIn();
+    if (ghost) ghost.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.16)" }], { duration: 520, easing: "cubic-bezier(.3,0,.2,1)" }).finished.catch(() => {}).then(() => ghost.remove());
+  }
 }
 async function goInner(id, keepView) {
   const s = scene(id); if (!s) return;
@@ -1106,16 +1188,54 @@ function makeThumb(s) {
 /* ---------- controls ---------- */
 let drag = null;
 const keys = new Set();
-canvas.addEventListener("pointerdown", e => { hidePicker(); drag = { x: e.clientX, y: e.clientY, yaw, pitch, oy: orbit.yaw, op: orbit.pitch, moved: false }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+/* motion of the camera: a drag glides on, zooming slows down softly, two fingers zoom */
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const glide = { x: 0, y: 0, zoom: 0, lx: 0, ly: 0, t: 0 }, fingers = new Map();
+let pinch = null;
+const stopGlide = () => { glide.x = glide.y = glide.zoom = 0; };
+function turnBy(dx, dy) {
+  if (view === "orbit") { orbit.yaw += dx; orbit.pitch = clamp(orbit.pitch + dy, 3, 88); }
+  else { yaw += dx; pitch = clamp(pitch + dy, -88, 88); }
+}
+function zoomBy(d) {
+  if (view === "orbit") orbit.dist = clamp(orbit.dist * Math.exp(d * 0.025), 2, 2000);
+  else { fov = clamp(fov + d, 30, 100); camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+function stepGlide(dt) {
+  if (guide.tween) { stopGlide(); return; }
+  if (glide.zoom) { const f = Math.exp(-10 * dt); zoomBy(glide.zoom * (1 - f) / 10); glide.zoom *= f; if (Math.abs(glide.zoom) < 0.05) glide.zoom = 0; }
+  if (!drag && (glide.x || glide.y)) { const f = Math.exp(-4.2 * dt), k = (1 - f) / 4.2; turnBy(glide.x * k, glide.y * k); glide.x *= f; glide.y *= f; if (Math.hypot(glide.x, glide.y) < 0.4) glide.x = glide.y = 0; }
+}
+function zoomSoft(d) { if (calm()) zoomBy(d); else glide.zoom = clamp(glide.zoom + d * 10, -600, 600); }
+const spread = () => { const [a, b] = [...fingers.values()]; return Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)); };
+canvas.addEventListener("pointerdown", e => {
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); stopGlide(); if (guide.tween && !guide.tween.to.mode) guide.tween = null;
+  if (fingers.size === 2) { pinch = { d: spread(), fov, dist: orbit.dist }; drag = null; }
+}, true);
+canvas.addEventListener("pointermove", e => {
+  if (!fingers.has(e.pointerId)) return;
+  fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && fingers.size === 2) {
+    const k = pinch.d / spread();
+    if (view === "orbit") orbit.dist = clamp(pinch.dist * k, 2, 2000); else { fov = clamp(pinch.fov * k, 30, 100); camera.fov = fov; camera.updateProjectionMatrix(); }
+  }
+}, true);
+for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, e => { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; if (t === "pointercancel") { drag = null; canvas.style.cursor = ""; } }, true);
+canvas.addEventListener("pointerdown", e => { hidePicker(); if (pinch) return; glide.lx = e.clientX; glide.ly = e.clientY; glide.t = performance.now(); drag = { x: e.clientX, y: e.clientY, yaw, pitch, oy: orbit.yaw, op: orbit.pitch, moved: false }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
 canvas.addEventListener("pointermove", e => {
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-  if (view === "orbit") { orbit.yaw = drag.oy - dx * 0.3; orbit.pitch = clamp(drag.op + dy * 0.3, 3, 88); return; }
-  const k = fov / stage.clientHeight;
+  const k = view === "orbit" ? 0.3 : fov / stage.clientHeight, now = performance.now(), ms = Math.max(1, now - glide.t);
+  if (ms > 7) {   /* speed of the last movement, for gliding on after letting go */
+    const mix = Math.min(1, ms / 50), v = d => clamp(d / ms * 1000 * k, -420, 420);
+    glide.x += (-v(e.clientX - glide.lx) - glide.x) * mix; glide.y += (v(e.clientY - glide.ly) - glide.y) * mix;
+    glide.lx = e.clientX; glide.ly = e.clientY; glide.t = now;
+  }
+  if (view === "orbit") { orbit.yaw = drag.oy - dx * k; orbit.pitch = clamp(drag.op + dy * k, 3, 88); return; }
   yaw = drag.yaw - dx * k; pitch = clamp(drag.pitch + dy * k, -88, 88);
 });
-canvas.addEventListener("pointerup", e => { canvas.style.cursor = ""; if (drag && !drag.moved) clickAt(e); drag = null; });
+canvas.addEventListener("pointerup", e => { canvas.style.cursor = ""; if (drag && !drag.moved) clickAt(e); if (!drag || !drag.moved || performance.now() - glide.t > 80 || calm()) glide.x = glide.y = 0; drag = null; });
 canvas.addEventListener("dblclick", e => {
   if (!M || mode === "edit") return;
   const hit = pick(e, M.colliders); if (!hit) return;
@@ -1127,8 +1247,7 @@ canvas.addEventListener("dblclick", e => {
 });
 canvas.addEventListener("wheel", e => {
   e.preventDefault();
-  if (view === "orbit") { orbit.dist = clamp(orbit.dist * (1 + e.deltaY * 0.001), 2, 2000); return; }
-  fov = clamp(fov + e.deltaY * 0.04, 30, 100); camera.fov = fov; camera.updateProjectionMatrix();
+  zoomSoft(e.deltaY * 0.04);
 }, { passive: false });
 window.addEventListener("keydown", e => {
   if (e.target.closest && e.target.closest("input,textarea,select")) return;
@@ -1136,9 +1255,9 @@ window.addEventListener("keydown", e => {
   if (screen !== "app" || !cur) return;
   if (isVideo(cur) && e.code === "Space") { e.preventDefault(); vid.paused ? playVideo() : vid.pause(); return; }
   if (view === "pano") {
-    const step = 5;
-    if (e.key === "ArrowLeft") yaw -= step; else if (e.key === "ArrowRight") yaw += step;
-    else if (e.key === "ArrowUp") pitch = Math.min(88, pitch + step); else if (e.key === "ArrowDown") pitch = Math.max(-88, pitch - step);
+    const step = calm() ? 5 : 21, push = (x, y) => { if (calm()) turnBy(x, y); else { glide.x = clamp(glide.x + x, -120, 120); glide.y = clamp(glide.y + y, -120, 120); } };
+    if (e.key === "ArrowLeft") push(-step, 0); else if (e.key === "ArrowRight") push(step, 0);
+    else if (e.key === "ArrowUp") push(0, step); else if (e.key === "ArrowDown") push(0, -step);
     return;
   }
   if (["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "KeyQ", "KeyE"].includes(e.code)) {
@@ -1285,8 +1404,11 @@ function highlight(eid) {
 /* ---------- markers ---------- */
 const markersEl = $("#markers");
 const hsPos = h => h.pos ? tmp.fromArray(h.pos) : tmp.copy(dirFrom(h.yaw, h.pitch)).multiplyScalar(100);
+const popIn = { id: null, t: 0 };
 function renderMarkers() {
   markersEl.innerHTML = "";
+  if (cur && popIn.id !== cur.id) { popIn.id = cur.id; popIn.t = performance.now(); }
+  const popAge = performance.now() - popIn.t;
   if (!cur || screen !== "app") return;
   const gs = guide.on ? route()[guide.i] : null;
   for (const h of cur.hotspots) {
@@ -1300,6 +1422,7 @@ function renderMarkers() {
     b.querySelector(".lbl").textContent = (h.title || "") + done;
     b.setAttribute("aria-label", (h.title || t.label));
     b.addEventListener("click", ev => { ev.stopPropagation(); hidePicker(); if (mode === "edit") { selHs = h; moving = false; render(); } else activate(h); });
+    if (popAge < 1100) { b.classList.add("in"); b.style.setProperty("--d", (120 + markersEl.children.length * 55 - popAge) + "ms"); }   /* a redraw continues where the movement was */
     markersEl.appendChild(b);
   }
 }
@@ -1310,6 +1433,7 @@ function positionMarkers() {
     const h = cur.hotspots.find(x => x.id === el.dataset.id); if (!h) continue;
     const v = hsPos(h).clone().project(camera);
     const vis = v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2 && hsVisible(h);
+    if (vis && el.style.display === "none" && isVideo(cur)) { el.style.setProperty("--d", "0s"); el.classList.add("in"); }
     el.style.display = vis ? "" : "none";
     if (vis) { el.style.left = ((v.x + 1) / 2 * w) + "px"; el.style.top = ((1 - v.y) / 2 * hgt) + "px"; }
   }
@@ -1379,7 +1503,7 @@ async function reviewNext() {
   activate(h);
 }
 function lookAt(h) {
-  if (!h.pos) { yaw = h.yaw; pitch = clamp(h.pitch, -60, 60); return; }
+  if (!h.pos) { const v = { yaw: h.yaw, pitch: clamp(h.pitch, -60, 60) }; if (renderer.xr.isPresenting) applyView(v); else { tweenTo(v); if (guide.tween) guide.tween.ms = 700; } return; }
   if (view === "orbit") { orbit.target.fromArray(h.pos); return; }
   const d = tmp.fromArray(h.pos).sub(player); yaw = rad(Math.atan2(d.x, -d.z)); pitch = clamp(rad(Math.atan2(d.y - EYE, Math.hypot(d.x, d.z))), -60, 60);
 }
@@ -1473,11 +1597,55 @@ function activate(h) {
 /* the side panel is only for an opened icon: any other content in the card is a normal (centred) dialog again */
 let sideOwner = null;
 new MutationObserver(() => { if (sideOwner && !$("#cardBody").contains(sideOwner)) { sideOwner = null; $("#card").classList.remove("side"); } }).observe($("#cardBody"), { childList: true });
+/* the card slides away: a copy without ids moves out, the real card is free at once */
+function cardGhost() {
+  const c = $("#card"); if (c.hidden || calm() || renderer.xr.isPresenting || screen !== "app") return;
+  const top = $("#cardBody").scrollTop, g = c.cloneNode(true), side = c.classList.contains("side"), y = new DOMMatrix(getComputedStyle(c).transform).m42;
+  g.inert = true; g.setAttribute("aria-hidden", "true"); g.querySelectorAll("audio,video,.grab").forEach(m => m.remove());
+  g.classList.add("leaving"); const body = g.querySelector("#cardBody"); for (const e of [g, ...g.querySelectorAll("[id]")]) e.removeAttribute("id");
+  c.after(g); body.scrollTop = top;
+  const to = !side ? "scale(1)" : innerWidth <= 640 ? "translateY(105%)" : "translateX(56px)";
+  g.animate([{ opacity: 1, transform: `translateY(${side ? y : 0}px)` }, { opacity: side && innerWidth <= 640 ? 1 : 0, transform: to }], { duration: 190, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).finished.catch(() => {}).then(() => g.remove());
+}
+/* phone: pull the card down to close it, swipe the tour bar to go to the next or previous step */
+{
+  const c = $("#card"), grab = $("#cardGrab"); let d = null;
+  grab.addEventListener("pointerdown", e => { d = { y: e.clientY, ly: e.clientY, t: performance.now(), v: 0 }; grab.setPointerCapture(e.pointerId); c.style.animation = "none"; });
+  grab.addEventListener("pointermove", e => { if (!d) return; const now = performance.now(), dy = e.clientY - d.y; d.v = (e.clientY - d.ly) / Math.max(1, now - d.t); d.ly = e.clientY; d.t = now; c.style.transform = `translateY(${dy > 0 ? dy : dy * 0.15}px)`; });
+  const end = e => {
+    if (!d) return; const dy = e.clientY - d.y, away = e.type === "pointerup" && (dy > 90 || (dy > 20 && d.v > 0.5)); d = null;
+    if (away) { closeCard(); c.style.transform = ""; c.style.animation = ""; return; }
+    const from = c.style.transform; c.style.transform = "";
+    if (from && !calm()) c.animate([{ transform: from }, { transform: "none" }], { duration: 500, easing: springEase() });
+  };
+  grab.addEventListener("pointerup", end); grab.addEventListener("pointercancel", end);
+}
+function springEase() { return getComputedStyle(document.documentElement).getPropertyValue("--spring").trim() || "ease-out"; }
+{
+  const bar = $("#gBar"); let d = null, swiped = false;
+  bar.addEventListener("pointerdown", e => { swiped = false; if (e.pointerType === "mouse" || e.target.closest("input,label")) return; d = { x: e.clientX, y: e.clientY, on: false }; });
+  bar.addEventListener("pointermove", e => {
+    if (!d) return; const dx = e.clientX - d.x;
+    if (!d.on) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = true; bar.setPointerCapture(e.pointerId); }
+    const can = dx < 0 ? !$("#gNext").disabled : !$("#gPrev").disabled;
+    bar.style.translate = (can ? dx * 0.6 : dx * 0.15) + "px 0";
+  });
+  const end = e => {
+    if (!d) return; const { x, on } = d; d = null; if (!on) return;
+    swiped = true; const dx = e.clientX - x, from = bar.style.translate; bar.style.translate = "";
+    if (from && !calm()) bar.animate([{ translate: from }, { translate: "0 0" }], { duration: 550, easing: springEase() });
+    const b = dx < 0 ? $("#gNext") : $("#gPrev"); setTimeout(() => swiped = false, 0);
+    if (e.type === "pointerup" && Math.abs(dx) > 70 && !b.disabled) setTimeout(() => b.click(), 10);
+  };
+  bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (swiped) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
 function closeCard() {
   if (!review.hold) review.on = false;
   openQuiz = null; openHs = null;
   $("#cardBody").querySelectorAll("audio,video").forEach(m => { try { m.pause(); } catch (e) {} });
   const wasSide = $("#card").classList.contains("side");
+  cardGhost();
   $("#card").hidden = true; $("#card").classList.remove("side"); delete $("#card").dataset.busy; hideXRCard();
   if (wasSide) renderMarkers(), positionMarkers();
   if (vState.resume && isVideo(cur)) { vState.resume = false; playVideo(); }
@@ -2181,7 +2349,9 @@ async function renderHome() {
       const [y, n] = dw.querySelectorAll("button");
       y.onclick = async () => {
         await delTourVideos(m.id);
-        await lib.del("meta", m.id); await lib.del("data", m.id); renderHome(); toast("Project verwijderd");
+        await lib.del("meta", m.id); await lib.del("data", m.id);
+        if (!calm()) await row.animate([{ height: row.offsetHeight + "px", opacity: 1 }, { height: 0, opacity: 0, paddingBlock: 0, transform: "translateX(-40px)" }], { duration: 240, easing: "cubic-bezier(.4,0,.2,1)" }).finished.catch(() => {});
+        renderHome(); toast("Project verwijderd");
       };
       n.onclick = renderHome;
     };
@@ -2203,8 +2373,16 @@ function newProject(kind) {
 }
 $("#newTour").onclick = async () => { await openProject(newProject("tour"), { mode: "edit" }); await saveNow(); $("#tourTitle").focus(); $("#tourTitle").select(); };
 $("#newBim").onclick = async () => { await openProject(newProject("bim"), { mode: "edit" }); await saveNow(); };
+/* the marked item in the side bar slides to the chosen one */
+const railPill = document.createElement("span"); railPill.className = "pill"; railPill.hidden = true; $(".rail").prepend(railPill);
+const placePill = () => {
+  const b = $(".rail [aria-current]"); if (!b || !b.offsetWidth) return;
+  railPill.style.width = b.offsetWidth + "px"; railPill.style.height = b.offsetHeight + "px"; railPill.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; railPill.hidden = false;
+};
+new ResizeObserver(placePill).observe($(".rail"));
 for (const b of document.querySelectorAll(".rail [data-pane]")) b.onclick = () => {
   for (const o of document.querySelectorAll(".rail [data-pane]")) { o.toggleAttribute("aria-current", o === b); if (o === b) o.setAttribute("aria-current", "true"); $("#pane-" + o.dataset.pane).hidden = o !== b; }
+  placePill();
 };
 $("#demoTour").onclick = () => openProject(JSON.parse($("#demo-tour").textContent), { mode: "view" });
 $("#demoBim").onclick = () => openProject(JSON.parse($("#demo-bim").textContent), { mode: "view" });
@@ -2845,6 +3023,7 @@ function narrate(s, preview = false) {
   renderGuideBar();
   if (renderer.xr.isPresenting && guide.on) showXRGuide();
 }
+const barStep = { i: -1, id: null };
 function renderGuideBar() {
   const r = route(), on = guide.on, s = r[guide.i];
   $("#gBar").hidden = !on; stage.classList.toggle("guiding", on);
@@ -2852,6 +3031,10 @@ function renderGuideBar() {
   $("#gStart").textContent = "Start de rondleiding";
   if (!on || !s) return;
   $("#gStep").textContent = `${guide.i + 1} / ${r.length}`;
+  if (barStep.i !== guide.i || barStep.id !== s.id) {
+    const dir = guide.i < barStep.i ? -1 : 1; barStep.i = guide.i; barStep.id = s.id;
+    if (!calm()) for (const [k, el] of [$("#gTitle"), $("#gText")].entries()) el.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 420, delay: k * 50, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
+  }
   $("#gTitle").textContent = s.title || "";
   $("#gText").textContent = s.text || "";
   $("#gPrev").disabled = guide.i === 0;
@@ -3994,6 +4177,7 @@ renderer.setAnimationLoop(() => {
   if (screen !== "app") return;
   const xr = renderer.xr.isPresenting;
   if (guide.tween) stepTween(performance.now());
+  if (!xr) stepGlide(dt);
   if (xr) { renderer.xr.updateCamera(camera); pollXRButtons(); updateHandPointer(); if (M) { if (!guide.tween) xrLocomotion(dt); rig.position.copy(player); } else if (!guide.tween) xrTurnOnly(); }
   else if (!cur) { /* empty project */ }
   else if (view === "pano") {
