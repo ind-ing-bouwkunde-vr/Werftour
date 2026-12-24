@@ -7,8 +7,8 @@
 <meta name="description" content="Gratis app om zelf virtuele werfbezoeken te maken: 360°-rondleidingen, 360°-video's en BIM-modellen, op pc, gsm en een VR-bril.">
 <meta name="theme-color" content="#e2600c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22%23e2600c%22/%3E%3Cg%20transform=%22translate%28256%20256%29%20scale%281%29%20translate%28-256%20-256%29%22%3E%3Cg%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M80%20134Q256%20190%20432%20134M80%20378Q256%20322%20432%20378%22%20stroke=%22%23ffc9a8%22%20stroke-width=%2230%22/%3E%3Cpath%20d=%22M80%20134L168%20352L256%20162L344%20352L432%20134%22%20stroke=%22%23fff%22%20stroke-width=%2246%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/werftour-apple-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 <script>
 /* offline cache: only on the published site, never inside exported tours */
@@ -369,7 +369,7 @@ h1,h2,h3,.brand,.hud .name,.gtop b,#tourTitle{font-stretch:88%}
 .btn.primary:disabled{opacity:1;background:var(--line);border-color:var(--line);color:var(--muted);filter:none}
 .btn.ghost{border-color:transparent}
 .brand{font-size:21px;font-weight:750;letter-spacing:0}
-.brand i{display:none}
+.logo{width:30px;height:30px;flex:none;display:block}.rbrand{display:flex;align-items:center;gap:10px}
 .brand .back{font-size:14px}
 .kindchip{border:0;padding:0;font-size:14px;font-weight:500;color:var(--muted)}
 #tourTitle{font-size:18px;font-weight:650}
@@ -392,7 +392,7 @@ label.f input,label.f textarea,label.f select,.ans input:not([type=radio]){font-
 #home .home-in{max-width:none;height:100%;margin:0;display:grid;grid-template-columns:232px 1fr;gap:0}
 .rail,.tile,.prow,.dock,header.top{user-select:none;-webkit-user-select:none}
 .rail{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
-.rbrand{font-size:22px;font-weight:750;font-stretch:88%;padding:4px 12px 18px}
+.rbrand{font-size:22px;font-weight:750;font-stretch:88%;padding:4px 10px 18px}
 .rail button{border:0;background:transparent;text-align:left;font-size:15px;font-weight:550;min-height:40px;padding:0 12px;border-radius:4px;cursor:pointer}
 .rail button:hover{background:var(--bg)}
 .rail button[aria-current]{background:var(--glass);color:var(--glass-fg);font-weight:650}
@@ -589,7 +589,7 @@ main.viewing .bim{bottom:84px}
 <body>
 <div class="app">
   <header class="top">
-    <button class="brand" id="homeBtn" title="Naar het startscherm"><i></i>Werftour<span class="back" id="homeBack" hidden>· startscherm</span></button>
+    <button class="brand" id="homeBtn" title="Naar het startscherm"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#e2600c"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 134Q256 190 432 134M80 378Q256 322 432 378" stroke="#ffc9a8" stroke-width="30"/><path d="M80 134L168 352L256 162L344 352L432 134" stroke="#fff" stroke-width="46"/></g></g></svg>Werftour<span class="back" id="homeBack" hidden>· startscherm</span></button>
     <div class="apptools" id="appTools" hidden>
       <button class="btn" id="panelBtn" data-i="panel" aria-controls="side" title="Zijpaneel tonen of verbergen">Zijpaneel</button>
       <span class="kindchip" id="kindChip"></span>
@@ -611,7 +611,7 @@ main.viewing .bim{bottom:84px}
   <div class="home" id="home" hidden>
     <div class="home-in">
       <nav class="rail" aria-label="Startscherm">
-        <div class="rbrand">Werftour</div>
+        <div class="rbrand"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#e2600c"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M80 134Q256 190 432 134M80 378Q256 322 432 378" stroke="#ffc9a8" stroke-width="30"/><path d="M80 134L168 352L256 162L344 352L432 134" stroke="#fff" stroke-width="46"/></g></g></svg>Werftour</div>
         <button data-pane="projecten" data-i="folder" aria-current="true">Projecten</button>
         <button data-pane="voorbeelden" data-i="eye">Voorbeelden</button>
         <button data-pane="veiligheid" data-i="shield">Veiligheid in VR</button>
