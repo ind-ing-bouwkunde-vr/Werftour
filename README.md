@@ -16,7 +16,7 @@ Soorten icoontjes: info (tekst, foto of plan), vraag (meerkeuze), ga naar (ander
 
 ## Gebruik
 
-1. Open de app en kies op het startscherm een modus: **Nieuw…** of **Bekijk de demo**.
+1. Open de app en kies op het startscherm onder **Nieuw project** wat je wil maken, of open eerst iets onder **Voorbeelden**.
 2. Voeg je foto's, video's of IFC-bestand toe (kiezen of slepen).
 3. Klik in het beeld om een icoontje te plaatsen en vul de tekst in.
 4. Klik op **Exporteren**:
