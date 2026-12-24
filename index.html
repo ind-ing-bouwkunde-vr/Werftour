@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Werftour Studio</title>
 <meta name="description" content="Gratis app om zelf virtuele werfbezoeken te maken: 360°-rondleidingen, 360°-video's en BIM-modellen, op pc, gsm en een VR-bril.">
-<meta name="theme-color" content="#e2600c">
+<meta name="theme-color" content="#a01f2c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -19,30 +19,28 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
 /* Layout: a start screen to pick a mode (360° tour or BIM model), then a full-bleed viewer as the work surface with a side rail (bottom sheet on phones) for content and editing. */
 :root{
-  --bg:#eef0f2; --panel:#ffffff; --line:#d5dade; --fg:#1b2329; --muted:#5d6a74;
-  --accent:#e2600c; --accent-fg:#ffffff; --accent-soft:#fde9dc;
-  --ok:#2f7d4a; --bad:#c23b2a; --warn:#a85a00; --warn-soft:#fff1dc;
-  --veil:rgba(15,20,24,.72);
-  --f-display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --r:6px;
+  --bg:#f3f5f4; --panel:#ffffff; --line:#d3d7d6; --edge:#757d80; --fg:#15191b; --muted:#565e61;
+  --accent:#a01f2c; --accent-fg:#ffffff; --accent-soft:#f8e8e9; --glass:#c4e4de; --glass-fg:#15191b; --focus:#1d5fd1;
+  --ok:#22703f; --bad:#b3261e; --warn:#8a4a00; --warn-soft:#fff1dc;
+  --veil:rgba(15,20,24,.62);
+  --f-display:Archivo,Arial,sans-serif; --f-body:Archivo,Arial,sans-serif; --f-mono:Archivo,Arial,sans-serif;
+  --r:4px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12171b; --panel:#192026; --line:#2b353d; --fg:#e7ecef; --muted:#93a1ab;
-  --accent:#f07a2a; --accent-fg:#1a1006; --accent-soft:#3a2617;
-  --ok:#5cc07e; --bad:#ef6a57; --warn:#f3b25c; --warn-soft:#3a2a12; --veil:rgba(5,8,10,.78); color-scheme:dark}}
+  --bg:#101416; --panel:#191f22; --line:#364045; --edge:#7f8b90; --fg:#eef1f1; --muted:#a3afb3;
+  --accent:#e88a92; --accent-fg:#1d0a0c; --accent-soft:#3a2024; --glass:#234740; --glass-fg:#e4f4f0; --focus:#8ab4ff;
+  --ok:#63c58a; --bad:#f08a7c; --warn:#f3b25c; --warn-soft:#3a2a12; --veil:rgba(5,8,10,.78); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#12171b; --panel:#192026; --line:#2b353d; --fg:#e7ecef; --muted:#93a1ab;
-  --accent:#f07a2a; --accent-fg:#1a1006; --accent-soft:#3a2617;
-  --ok:#5cc07e; --bad:#ef6a57; --warn:#f3b25c; --warn-soft:#3a2a12; --veil:rgba(5,8,10,.78); color-scheme:dark}
+  --bg:#101416; --panel:#191f22; --line:#364045; --edge:#7f8b90; --fg:#eef1f1; --muted:#a3afb3;
+  --accent:#e88a92; --accent-fg:#1d0a0c; --accent-soft:#3a2024; --glass:#234740; --glass-fg:#e4f4f0; --focus:#8ab4ff;
+  --ok:#63c58a; --bad:#f08a7c; --warn:#f3b25c; --warn-soft:#3a2a12; --veil:rgba(5,8,10,.78); color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.4;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 .app{height:100%;display:grid;grid-template-rows:auto 1fr}
 header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px;
@@ -54,7 +52,7 @@ header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block
 .brand i::after{content:"";position:absolute;inset:2px;background:var(--accent);border-radius:50%}
 .brand .back{font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted)}
 .apptools{display:contents}
-.kindchip{font-family:var(--f-display);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.kindchip{font-family:var(--f-display);font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 6px;white-space:nowrap}
 #tourTitle{font-family:var(--f-display);font-weight:600;font-size:16px;border:1px solid transparent;background:transparent;border-radius:var(--r);padding:4px 8px;min-width:120px;flex:1 1 140px;text-overflow:ellipsis}
 #tourTitle:hover:not([readonly]),#tourTitle:focus{border-color:var(--line);outline:none}
 .save{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -69,7 +67,8 @@ header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block
 .btn.danger{color:var(--bad)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted);text-decoration:underline;padding-inline:4px}
 .btn:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.fb:focus{outline:none}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 
 /* start screen */
@@ -78,16 +77,16 @@ header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block
 .hero h1{font-family:var(--f-display);font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
 .hero p{margin:0;color:var(--muted);font-size:15px;max-width:62ch;line-height:1.5}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.mode-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mode-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .mode-card h2{margin:0;font-family:var(--f-display);font-size:22px;font-weight:600}
 .mode-card p{margin:0;color:var(--muted);line-height:1.5;flex:1}
 .mode-card ul{margin:0;padding-left:18px;color:var(--fg);line-height:1.6;font-size:13px}
-.ill{height:96px;border-radius:8px;background:#1b252c;display:grid;place-items:center;overflow:hidden}
+.ill{height:96px;border-radius:6px;background:#1b252c;display:grid;place-items:center;overflow:hidden}
 .ill svg{max-width:100%;height:100%}
 .projects{display:flex;flex-direction:column;gap:10px}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ph h2{margin:0;font-family:var(--f-display);font-size:18px}
-.plist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.plist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
 .prow{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
 .prow:first-child{border-top:0}
 .prow .th{width:96px;height:48px;border-radius:4px;object-fit:cover;background:var(--line);display:block}
@@ -95,15 +94,15 @@ header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block
 .prow small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .prow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pempty{padding:18px;color:var(--muted);text-align:center}
-.drophint{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
+.drophint{border:2px dashed var(--line);border-radius:6px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
 .home.drag .drophint,.stage.drag::after{border-color:var(--accent);color:var(--accent)}
-.stage.drag::after{content:"Laat los om toe te voegen";position:absolute;inset:12px;border:3px dashed var(--accent);border-radius:12px;display:grid;place-items:center;color:#fff;background:rgba(226,96,12,.25);font-weight:600;font-size:18px;z-index:9}
+.stage.drag::after{content:"Laat los om toe te voegen";position:absolute;inset:12px;border:3px dashed var(--accent);border-radius:6px;display:grid;place-items:center;color:#fff;background:rgba(160,31,44,.25);font-weight:600;font-size:18px;z-index:9}
 
 /* editor layout */
 main{display:grid;grid-template-columns:360px 1fr;min-height:0}
 aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;min-height:0;display:flex;flex-direction:column;position:relative}
 .sec{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.sec h2{margin:0;font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec h2{margin:0;font-family:var(--f-display);font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .scenes{display:flex;flex-direction:column;gap:6px}
 .scene{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;padding:6px;border:1px solid transparent;border-radius:var(--r);cursor:pointer;background:transparent;text-align:left}
 .scene:hover{border-color:var(--line)}
@@ -111,7 +110,7 @@ aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto
 .scene .th{width:72px;height:36px;border-radius:3px;display:block;object-fit:cover;background:var(--line)}
 .scene b{display:block;font-weight:600;font-size:13px;line-height:1.25}
 .scene small{color:var(--muted);font-size:12px}
-.kind{font-family:var(--f-display);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.kind{font-family:var(--f-display);font-size:10px;font-weight:700;color:var(--accent)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500}
 label.f input,label.f textarea,label.f select{border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:6px 8px;font-size:13px;color:var(--fg)}
 label.f textarea{resize:vertical;min-height:56px}
@@ -127,7 +126,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--fg)
 .hs-item[aria-current="true"]{border-color:var(--accent)}
 .hs-item span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .coord{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;text-transform:none;letter-spacing:0;font-weight:400}
-.chip{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:3px;color:#fff;flex:none}
+.chip{font-family:var(--f-display);font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;color:#fff;flex:none}
 .num{font-family:var(--f-mono);font-size:11px;font-weight:500;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--fg);flex:none;font-variant-numeric:tabular-nums}
 .hs-item[aria-current="true"] .num{background:var(--accent);color:var(--accent-fg)}
 .checklist{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
@@ -158,7 +157,7 @@ aside.flow .sec.later > :not(h2){opacity:.6}
 .sec.sub > h2{font-size:11px}
 #flowBar{display:none}
 aside.flow #flowBar{display:flex;order:0;flex-direction:column;gap:8px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-.fb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--f-display);font-size:12px;font-weight:600;color:var(--muted)}
 .fb-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
 .fb-seg span{height:5px;border-radius:3px;background:var(--line)}
 .fb-seg span.done{background:var(--ok)} .fb-seg span.next{background:var(--accent)}
@@ -177,7 +176,7 @@ aside.flow #stepList .hs-item .grip{display:block;color:var(--muted);font-size:1
 .hs-item.dragging{opacity:.4}
 .grp{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)}
 .grp-end{flex-direction:row;justify-content:space-between;align-items:center}
-.gl{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gl{font-family:var(--f-display);font-size:11px;font-weight:600;color:var(--muted)}
 .btn.ghost.danger{color:var(--bad)}
 fieldset.answers{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;min-width:0}
 fieldset.answers legend{padding:0;margin-bottom:4px;font-size:12px;color:var(--muted);font-weight:500}
@@ -224,8 +223,8 @@ aside:not(.flow) .scenes > .hint{grid-column:1/-1}
 .empty>div{max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .empty h3{margin:0;font-family:var(--f-display);font-size:22px;font-weight:600}
 .empty p{margin:0;line-height:1.55;color:#b9c6ce}
-.emp-ico{width:84px;height:84px;border-radius:50%;border:3px dashed #f07a2a;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;color:#f07a2a;font-size:20px}
-.picker{position:absolute;z-index:7;width:300px;max-width:calc(100% - 16px);background:var(--panel);color:var(--fg);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.45);padding:10px;display:flex;flex-direction:column;gap:6px}
+.emp-ico{width:84px;height:84px;border-radius:50%;border:3px dashed #a01f2c;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;color:#a01f2c;font-size:20px}
+.picker{position:absolute;z-index:7;width:300px;max-width:calc(100% - 16px);background:var(--panel);color:var(--fg);border-radius:6px;box-shadow:0 10px 34px rgba(0,0,0,.45);padding:10px;display:flex;flex-direction:column;gap:6px}
 .picker>p{margin:2px 4px 2px;font-weight:600;font-size:13px}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .pgrid button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:var(--r);padding:6px;cursor:pointer;min-width:0}
@@ -233,14 +232,14 @@ aside:not(.flow) .scenes > .hint{grid-column:1/-1}
 .pgrid button:disabled{opacity:.45;cursor:default}
 .pgrid b{display:block;font-size:12px}
 .pgrid small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
-.pin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #fff;transform:translate(-50%,-50%);z-index:6;pointer-events:none;box-shadow:0 0 0 6px rgba(240,122,42,.35)}
+.pin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid #fff;transform:translate(-50%,-50%);z-index:6;pointer-events:none;box-shadow:0 0 0 6px rgba(160,31,44,.35)}
 .card{position:absolute;inset:0;display:grid;place-items:center;background:var(--veil);padding:16px;z-index:5}
-.card>div{background:var(--panel);color:var(--fg);border-radius:10px;max-width:480px;width:100%;max-height:100%;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.card>div{background:var(--panel);color:var(--fg);border-radius:6px;max-width:480px;width:100%;max-height:100%;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .card.side{inset:auto 12px 12px auto;top:12px;display:block;background:none;padding:0;pointer-events:none;width:min(400px,42%)}
-.card.side>div{pointer-events:auto;max-height:100%;border-left:4px solid var(--accent)}
+.card.side>div{pointer-events:auto;max-height:100%}
 .stage.hasvbar .card.side{bottom:84px}
-@media (max-width:640px){.card.side{inset:auto 8px 8px 8px;top:auto;width:auto;max-height:46%}.card.side>div{max-width:none;border-left:0;border-top:4px solid var(--accent)}}
-.mk.open .dot{outline:3px solid #f07a2a;outline-offset:3px;animation:gpulse 1.4s ease-out infinite}
+@media (max-width:640px){.card.side{inset:auto 8px 8px 8px;top:auto;width:auto;max-height:46%}.card.side>div{max-width:none}}
+.mk.open .dot{outline:3px solid #a01f2c;outline-offset:3px;animation:gpulse 1.4s ease-out infinite}
 .card h3{margin:0;font-family:var(--f-display);font-size:20px;font-weight:600;text-wrap:balance}
 .card p{margin:0;line-height:1.55;white-space:pre-wrap}
 .card img,.card video{border-radius:var(--r);max-width:100%}
@@ -257,7 +256,7 @@ aside:not(.flow) .scenes > .hint{grid-column:1/-1}
 .confirm{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--bad);flex-wrap:wrap}
 input[type=file]{display:none}
 /* guided tour */
-.gbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:rgba(12,16,19,.92);color:#fff;border-radius:10px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:8px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.gbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:rgba(12,16,19,.92);color:#fff;border-radius:6px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:8px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .gtop{display:flex;align-items:center;gap:10px}
 .gstep{font-family:var(--f-mono);font-size:12px;background:var(--accent);color:var(--accent-fg);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums;flex:none}
 .gtop b{flex:1;min-width:0;font-family:var(--f-display);font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -273,36 +272,35 @@ input[type=file]{display:none}
 .garrow{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px}
 .garrow svg{transform:rotate(var(--rot,0rad));filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
 .garrow span{background:rgba(10,14,17,.85);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;white-space:nowrap}
-@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(240,122,42,.85)}100%{box-shadow:0 0 0 20px rgba(240,122,42,0)}}
-.mk.focus .dot{animation:gpulse 1.4s ease-out infinite;outline:3px solid #f07a2a;outline-offset:2px}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(160,31,44,.85)}100%{box-shadow:0 0 0 20px rgba(160,31,44,0)}}
+.mk.focus .dot{animation:gpulse 1.4s ease-out infinite;outline:3px solid #a01f2c;outline-offset:2px}
 .stage.guiding .bim{bottom:auto;top:110px}
-.vbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(12,16,19,.88);color:#fff;border-radius:10px;padding:8px 12px;flex-wrap:wrap}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(12,16,19,.88);color:#fff;border-radius:6px;padding:8px 12px;flex-wrap:wrap}
 .vbtn{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600;min-width:38px;white-space:nowrap}
 .vbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .vtime{font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vtrack{position:relative;flex:1 1 220px;min-width:140px;height:26px;display:flex;align-items:center}
-.vtrack input{width:100%;accent-color:#f07a2a;margin:0}
+.vtrack input{width:100%;accent-color:#a01f2c;margin:0}
 .vticks{position:absolute;left:0;right:0;top:-2px;height:8px;pointer-events:none}
 .vticks i{position:absolute;top:0;width:9px;height:9px;border-radius:50%;transform:translateX(-50%);border:1.5px solid #fff}
 .vticks b{position:absolute;top:-3px;width:3px;height:16px;background:#fff;border-radius:2px;transform:translateX(-50%);opacity:.9}
 .vchwrap{position:relative}
-.vchmenu{position:absolute;bottom:calc(100% + 10px);right:0;background:rgba(12,16,19,.96);border-radius:10px;padding:6px;min-width:260px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vchmenu{position:absolute;bottom:calc(100% + 10px);right:0;background:rgba(12,16,19,.96);border-radius:6px;padding:6px;min-width:260px;max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .vchmenu[hidden]{display:none}
 .vchmenu button{display:flex;gap:10px;align-items:baseline;text-align:left;background:transparent;border:0;color:#fff;padding:8px 10px;border-radius:6px;cursor:pointer;font:inherit}
 .vchmenu button:hover,.vchmenu button.on{background:rgba(255,255,255,.12)}
-.vchmenu button.on{box-shadow:inset 3px 0 0 var(--accent)}
 .vchmenu small{font-family:var(--f-mono);color:#9fb0ba;font-variant-numeric:tabular-nums;flex:none}
 .chaps{display:flex;flex-direction:column;gap:6px;margin-top:4px}
 .chrow{display:grid;grid-template-columns:62px 1fr auto auto;gap:6px;align-items:center}
 .chrow input{min-width:0}
 .chrow .tm{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .vpart{font-size:12px;color:#c3ced5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
-.vbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:3px solid #fff;background:rgba(226,96,12,.92);color:#fff;font-size:34px;cursor:pointer;z-index:4;box-shadow:0 8px 30px rgba(0,0,0,.4);padding-left:6px}
+.vbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:3px solid #fff;background:rgba(160,31,44,.92);color:#fff;font-size:34px;cursor:pointer;z-index:4;box-shadow:0 8px 30px rgba(0,0,0,.4);padding-left:6px}
 .stage.hasvbar .editbar{bottom:84px}
 .stage.hasvbar .bim{bottom:84px}
 .qbig{position:fixed;inset:0;z-index:60;background:#0c1013;color:#fff;display:flex;align-items:center;justify-content:center;gap:4vw;padding:3vh 4vw}
 .qbig[hidden]{display:none}
-.qbqr{background:#fff;padding:2vh;border-radius:12px;line-height:0;flex:none}
+.qbqr{background:#fff;padding:2vh;border-radius:6px;line-height:0;flex:none}
 .qbqr img{width:min(82vh,52vw);height:min(82vh,52vw);image-rendering:pixelated;max-width:none;border-radius:0}
 .qbside{display:flex;flex-direction:column;gap:2vh;min-width:0;max-width:40vw}
 .qbside h2{margin:0;font-family:var(--f-display);font-size:clamp(28px,4.4vw,64px);line-height:1.05}
@@ -316,7 +314,7 @@ input[type=file]{display:none}
 .qbig .btn.danger{background:rgba(255,120,100,.18);color:#ffb4a6}
 #questBtn.live::before{content:"● ";color:#5ee08a}
 .qrwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.qr{background:#fff;padding:8px;border-radius:8px;line-height:0;flex:none}
+.qr{background:#fff;padding:8px;border-radius:6px;line-height:0;flex:none}
 .qr img{width:200px;height:200px;image-rendering:pixelated;border-radius:0;max-width:none}
 .qrtext{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px}
 .qrtext p{margin:0;line-height:1.45}
@@ -324,12 +322,12 @@ input[type=file]{display:none}
 .qconns{display:flex;flex-direction:column;gap:8px}
 .qrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px}
 .qrow .bar{grid-column:1/-1}
-.qinput{font-family:var(--f-mono);font-size:30px;letter-spacing:.12em;text-transform:uppercase;width:11ch;padding:8px 12px;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg)}
-.safety{border-left:3px solid var(--accent);padding-left:10px;max-width:70ch}
+.qinput{font-family:var(--f-mono);font-size:30px;width:11ch;padding:8px 12px;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg)}
+.safety{max-width:80ch}
 .safelist{margin:0;padding-left:20px;line-height:1.5}
 .ttsbox{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-top:4px}
 .ttsbox select{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:4px 6px}
-.samenbar{position:absolute;left:12px;top:12px;z-index:6;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-left:4px solid #f2b400;border-radius:10px;padding:10px 12px;max-width:min(360px,calc(100% - 24px));box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;font-size:13px}
+.samenbar{position:absolute;left:12px;top:12px;z-index:6;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;max-width:min(360px,calc(100% - 24px));box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;font-size:13px}
 .samenbar .sbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .samenbar .sbh b{font-family:var(--f-display);font-size:15px}
 .samenbar .sbcode{font-family:var(--f-mono);color:var(--accent);letter-spacing:.08em}
@@ -358,6 +356,143 @@ input[type=file]{display:none}
   .prow .acts{grid-column:1/-1;justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.mk .dot,.bar i,.gprog i{transition:none}.mk.focus .dot{animation:none}}
+/* ---------- stijl van de masterproef-apps: Archivo, boogrood voor de hoofdknop, glasgroen voor "hier ben je" ---------- */
+h1,h2,h3,.brand,.hud .name,.gtop b,#tourTitle{font-stretch:88%}
+.card p,.home p{text-wrap:pretty}
+.btn{border-color:var(--edge);border-radius:4px;min-height:40px;box-sizing:border-box;padding:6px 16px;font-weight:600}
+.btn.small{min-height:34px;padding:4px 12px;font-size:14px}
+.btn.primary{border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.primary:disabled{opacity:1;background:var(--line);border-color:var(--line);color:var(--muted);filter:none}
+.btn.ghost{border-color:transparent}
+.brand{font-size:21px;font-weight:750;letter-spacing:0}
+.brand i{display:none}
+.brand .back{font-size:14px}
+.kindchip{border:0;padding:0;font-size:14px;font-weight:500;color:var(--muted)}
+#tourTitle{font-size:18px;font-weight:650}
+.seg{border-color:var(--edge);border-radius:4px}
+.seg button{min-height:38px;font-weight:600}
+.sec h2,aside.flow .sec:not(.sub)>h2{font-size:17px;font-weight:700;color:var(--fg)}
+.sec.sub>h2{font-size:15px}
+.fb-top{font-size:15px}
+.kind{font-size:12px;font-weight:500;color:var(--muted)}
+.chip{font-size:12px}
+.gl{font-size:14px;color:var(--fg)}
+.coord,label.f,label.chk,.hint,fieldset.answers legend,.scene small,.hint kbd{font-size:13px}
+label.f input,label.f textarea,label.f select,.ans input:not([type=radio]){font-size:15px;border-color:var(--edge)}
+.scene[aria-current="true"]{border-color:var(--fg);background:var(--glass);color:var(--glass-fg)}
+.scene[aria-current="true"] small,.scene[aria-current="true"] .kind{color:inherit}
+/* startscherm */
+.home{padding-block:0 48px;padding-inline:0}
+.home-in{max-width:none;gap:0}
+.home .wrap,.qhome .home-in{box-sizing:border-box;width:100%;max-width:1320px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+.qhome .home-in{padding-top:32px;gap:28px}
+.cover{position:relative;min-height:min(520px,62vh);display:flex;align-items:flex-end;background:#20282b}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.cover .hero{position:relative;background:var(--panel);padding:32px 48px 26px 24px;max-width:600px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+@media (min-width:1368px){.cover .hero{padding-left:calc((100vw - 1320px)/2 + 24px);max-width:calc((100vw - 1320px)/2 + 600px)}}
+.hero h1{font-size:clamp(34px,4.2vw,54px);line-height:1;font-weight:750;font-stretch:84%;letter-spacing:-.01em;margin:0}
+.hero p{font-size:18px;line-height:1.45;color:var(--fg)}
+.home h2.big{margin:0;font-family:var(--f-display);font-size:34px;line-height:1.05;font-weight:700;font-stretch:86%}
+.block{padding-top:56px;display:flex;flex-direction:column;gap:24px}
+.modes{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:40px 28px}
+.modes .mode-card{background:none;border:0;padding:0;border-radius:0}
+.modes .mode-card>img{width:100%;height:210px;object-fit:cover;display:block}
+.modes .mode-card h2{font-size:25px;font-weight:700}
+.modes .mode-card p{color:var(--fg);font-size:16px}
+.modes .mode-card p.meta{flex:none;color:var(--muted);font-size:14px}
+.ph h2{font-size:34px;line-height:1.05;font-weight:700;font-stretch:86%}
+.projects .hint{font-size:15px;max-width:75ch}
+.prow b{font-size:16px}.prow small{font-size:14px}
+.drophint{border-width:1px;border-color:var(--edge);font-size:15px}
+.home-in.has-projects .block.mine{order:1}.home-in.has-projects .block.make{order:2}.home-in .block.safe{order:3}
+.home-in.has-projects .cover{min-height:min(380px,46vh)}
+/* viewer: het beeld krijgt de volle breedte, het zijpaneel open je met Overzicht */
+main.viewing:not(.sideopen){grid-template-columns:1fr;grid-template-rows:1fr}
+main.viewing:not(.sideopen) aside{display:none}
+.hud .name{background:var(--panel);color:var(--fg);font-size:18px;font-weight:650;padding:10px 16px;border-radius:4px}
+.hud .meta,.hud .score{background:var(--panel);color:var(--fg);font-size:14px;font-weight:500;padding:6px 16px}
+.viewseg{background:var(--panel);border-color:var(--edge)}
+.viewseg button{color:var(--fg)}
+.viewseg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.mk .dot{border-width:2px;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.mk .lbl{background:var(--panel);color:var(--fg);font-size:14px;font-weight:600;padding:3px 9px}
+.dock{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);box-sizing:border-box;z-index:4;background:var(--panel);color:var(--fg);border-radius:6px;padding:8px;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.dock>*{flex:none}
+.dock button{min-height:44px;border:0;border-radius:4px;background:transparent;padding:0 14px;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}
+.dock button:hover{background:var(--bg)}
+.dock .halts{display:flex;gap:4px}
+.dock button[aria-current="true"]{background:var(--glass);color:var(--glass-fg);font-weight:650}
+.dock .gstart{position:static;transform:none;background:var(--accent);color:var(--accent-fg);border-radius:4px;box-shadow:none;font-weight:650;margin-right:4px;max-width:none}
+.dock .gstart:hover{background:var(--accent);filter:brightness(1.12)}
+.dock .again{color:var(--accent);font-weight:650}
+.dock .sidebtn{text-decoration:underline;text-underline-offset:4px}
+.stage.hasvbar .dock{bottom:calc(var(--vb,58px) + 24px)}
+.gbar{background:var(--panel);color:var(--fg);border-radius:6px;padding:16px 18px 14px}
+.gstep{background:none;color:var(--muted);padding:0;font-size:14px}
+.gtop b{font-size:20px;font-weight:700}
+.gbar p{color:var(--fg);font-size:16px}
+.gctl button,.gtop button{border-color:var(--edge);color:var(--fg);border-radius:4px;min-height:40px;font-weight:600;padding:5px 14px}
+.gctl label{color:var(--muted);font-size:14px}
+.gprog{background:var(--line)}
+.vbar{background:var(--panel);color:var(--fg);border-radius:6px}
+.vbtn{border-color:var(--edge);color:var(--fg);border-radius:4px;min-height:40px}
+.vtime,.vpart{font-size:14px;color:var(--fg)}
+.vtrack input{accent-color:var(--accent)}
+.vticks b{background:var(--fg)}
+.vchmenu{background:var(--panel)}.vchmenu button{color:var(--fg)}.vchmenu small{color:var(--muted)}
+.vchmenu button:hover,.vchmenu button.on{background:var(--glass);color:var(--glass-fg)}
+.bim{background:var(--panel);color:var(--fg);font-size:15px;padding:14px 16px}
+.bim .ty,.bim .gid{color:var(--muted);font-size:13px}
+.bim button{border-color:var(--edge);color:var(--fg);min-height:34px;font-size:14px}
+main.viewing .bim{bottom:84px}
+.pad button{background:var(--panel);color:var(--fg);border-radius:4px;min-height:40px}
+.empty{background:#20282b}.emp-ico{border:0;color:#c4e4de;font-size:26px;width:auto;height:auto;border-radius:0}
+.editbar{border-radius:4px}
+.garrow span{background:var(--panel);color:var(--fg);font-size:14px}
+.vrbig button{border-radius:4px}
+.vbig{border:0}
+/* vraagkaart */
+.stage:has(.card:not([hidden])) .vbig{display:none}
+.card>div{padding:24px 24px 22px;border-radius:6px}
+.card h3{font-size:26px;line-height:1.12;font-weight:700}
+.card p{font-size:16px;line-height:1.5}
+.card p.q{font-size:18px;font-weight:600;line-height:1.35}
+.card p.topic{color:var(--muted);font-size:14px;line-height:1.3;margin-bottom:-6px}
+.opts{gap:8px}
+.opt{background:var(--panel);border-color:var(--edge);min-height:50px;padding:10px 16px;font-size:16px;font-weight:550}
+.opt[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.opt:disabled{cursor:default;color:var(--muted)}
+.opt.ok,.opt.bad{color:var(--fg);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.opt.ok::after{content:"juist";font-weight:700;color:var(--ok)}
+.opt.bad::after{content:"jouw keuze";font-weight:700;color:var(--bad)}
+.surebox{display:flex;flex-direction:column;gap:8px;font-weight:600}
+.sure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sure .opt{text-align:center;padding:8px 4px;min-height:44px}
+.fb{font-size:20px!important;line-height:1.3!important}
+.stage:has(.card.side:not([hidden])) .dock{max-width:calc(100% - min(400px,42%) - 36px)}
+.stage.guiding .card.side{bottom:calc(var(--gb,150px) + 28px)}
+@media (min-width:1120px){.gbar{left:12px;bottom:12px;transform:none}.stage.guiding .card.side{bottom:12px}main.sideopen .stage.guiding .card.side{bottom:calc(var(--gb,150px) + 28px)}}
+@media (max-width:760px){
+  .cover{display:block;min-height:0!important}
+  .cover>img{position:static;height:240px;display:block}
+  .cover .hero{padding:24px 20px 8px;max-width:none}
+  .hero p{font-size:17px}
+  .home .wrap,.qhome .home-in{padding-inline:20px}
+  .block{padding-top:40px}
+  .home h2.big,.ph h2{font-size:29px}
+  main.viewing.sideopen{grid-template-rows:minmax(280px,58%) 1fr}
+  main.viewing .kindchip,main.viewing .save{display:none}
+  .gbar p{font-size:15px;max-height:4.4em}
+}
+@media (max-width:640px){
+  .card.side{max-height:58%}
+  .card>div{padding:18px 18px 16px;gap:10px}
+  .card h3{font-size:22px}
+  .opt{min-height:44px;padding:8px 14px}
+  .stage:has(.card.side:not([hidden])) .dock{display:none}
+  .stage:has(.card.side:not([hidden])) .gbar p{display:none}
+}
 </style>
 
 </head>
@@ -384,39 +519,47 @@ input[type=file]{display:none}
 
   <div class="home" id="home" hidden>
     <div class="home-in">
-      <div class="hero">
-        <h1>Virtuele werfbezoeken</h1>
-        <p>Maak een rondleiding met je eigen 360°-foto's, of loop rond in je eigen BIM-model. Voeg info, vragen, plannen en gesproken uitleg toe, en bekijk het resultaat op pc, gsm of een VR-bril.</p>
-        <p class="hint safety"><b>Veiligheid in VR:</b> VR kan bewegingsziekte (motion sickness) veroorzaken. Gebruik VR zittend of in een vrije ruimte, zonder obstakels, trappen of mensen in de buurt. Stop meteen bij duizeligheid, misselijkheid, hoofdpijn of vermoeide ogen. Niet geschikt voor kinderen jonger dan 13 jaar. Volg ook de veiligheidsvoorschriften van je VR-bril.</p>
+      <div class="cover"><img src="beeld/brug.jpg" alt="Zicht vanop een voetgangersbrug naar de pyloon" loading="lazy">
+        <div class="hero">
+          <h1>Maak zelf een virtueel werfbezoek</h1>
+          <p>Gebruik je eigen 360°-foto's, 360°-video's of BIM-model. Zet er uitleg en vragen in en bekijk het op pc, gsm of VR-bril.</p>
+          <button class="btn primary" id="heroDemo">Bekijk het voorbeeld</button>
+        </div>
       </div>
-      <div class="modes">
-        <article class="mode-card">
-          <div class="ill"><svg viewBox="0 0 220 96" aria-hidden="true"><ellipse cx="110" cy="48" rx="70" ry="34" fill="none" stroke="#f07a2a" stroke-width="3"/><ellipse cx="110" cy="48" rx="70" ry="10" fill="none" stroke="#f07a2a" stroke-width="2" stroke-dasharray="5 5"/><ellipse cx="110" cy="48" rx="24" ry="34" fill="none" stroke="#f07a2a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="150" cy="34" r="9" fill="#1f6fb2" stroke="#fff" stroke-width="2"/><text x="150" y="38" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="sans-serif">i</text><circle cx="78" cy="58" r="9" fill="#8a4fbf" stroke="#fff" stroke-width="2"/><text x="78" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="sans-serif">?</text></svg></div>
-          <h2>360°-rondleiding</h2>
-          <p>Je eigen 360°-foto's van een werf of bedrijf, met icoontjes en een begeleide rondleiding.</p>
-          <ul><li>foto's uit Insta360 Studio toevoegen</li><li>info, vragen, audio, video, plannen en links</li><li>rondleiding met gesproken uitleg</li></ul>
-          <div class="row"><button class="btn primary" id="newTour">Nieuwe rondleiding</button><button class="btn" id="demoTour">Demo bekijken</button></div>
-        </article>
-        <article class="mode-card">
-          <div class="ill"><svg viewBox="0 0 220 96" aria-hidden="true"><ellipse cx="110" cy="48" rx="70" ry="34" fill="none" stroke="#f07a2a" stroke-width="3"/><ellipse cx="110" cy="48" rx="70" ry="10" fill="none" stroke="#f07a2a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="110" cy="48" r="17" fill="#e2600c" stroke="#fff" stroke-width="2.5"/><path d="M104 39 L120 48 L104 57 Z" fill="#fff"/><rect x="60" y="88" width="100" height="4" rx="2" fill="#4a5862"/><rect x="60" y="88" width="42" height="4" rx="2" fill="#f07a2a"/><circle cx="82" cy="90" r="4" fill="#8a4fbf" stroke="#fff" stroke-width="1.5"/></svg></div>
-          <h2>360°-video</h2>
-          <p>Een begeleid werf- of bedrijfsbezoek op video, met icoontjes en vragen die op het juiste moment verschijnen.</p>
-          <ul><li>video's uit Insta360 Studio (mp4)</li><li>icoontjes verschijnen op een gekozen tijdstip</li><li>vragen pauzeren de video</li></ul>
-          <div class="row"><button class="btn primary" id="newVideo">Nieuwe 360°-video</button><button class="btn" id="demoVideo">Demo bekijken</button></div>
-        </article>
-        <article class="mode-card">
-          <div class="ill"><svg viewBox="0 0 220 96" aria-hidden="true"><g fill="none" stroke="#f07a2a" stroke-width="2.5"><path d="M60 72 L110 86 L160 72 L160 34 L110 20 L60 34 Z"/><path d="M60 34 L110 48 L160 34 M110 48 L110 86"/></g><g stroke="#9fb0bb" stroke-width="1.5"><path d="M74 38 L74 76 M88 42 L88 80 M124 44 L124 82 M138 40 L138 78"/></g><circle cx="128" cy="30" r="9" fill="#1f6fb2" stroke="#fff" stroke-width="2"/><text x="128" y="34" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="sans-serif">i</text></svg></div>
-          <h2>BIM-model</h2>
-          <p>Een IFC-export uit Revit om op ware schaal in rond te lopen, op pc of in VR.</p>
-          <ul><li>IFC 2x3 of IFC4, omgezet in je browser</li><li>klik op bouwdelen voor de BIM-gegevens</li><li>info en vragen op bouwdelen zetten</li></ul>
-          <div class="row"><button class="btn primary" id="newBim">Nieuw BIM-project</button><button class="btn" id="demoBim">Demo bekijken</button></div>
-        </article>
-      </div>
-      <section class="projects">
+      <section class="wrap block make">
+        <h2 class="big">Waar begin je mee?</h2>
+        <div class="modes">
+          <article class="mode-card">
+            <img src="beeld/foto.jpg" alt="" loading="lazy">
+            <h2>360°-foto's</h2>
+            <p>Een rondleiding langs je eigen foto's van een werf, brug of bedrijf. Bij elke stap hoort gesproken uitleg.</p>
+            <p class="meta">JPG 2:1, bijvoorbeeld uit Insta360 Studio</p>
+            <div class="row"><button class="btn" id="newTour">Nieuwe rondleiding</button><button class="btn ghost" id="demoTour">Bekijk de demo</button></div>
+          </article>
+          <article class="mode-card">
+            <img src="beeld/video.jpg" alt="" loading="lazy">
+            <h2>360°-video</h2>
+            <p>Een gefilmd bezoek. Uitleg verschijnt op het juiste moment en bij een vraag stopt de video even.</p>
+            <p class="meta">MP4 met H.264</p>
+            <div class="row"><button class="btn" id="newVideo">Nieuwe 360°-video</button><button class="btn ghost" id="demoVideo">Bekijk de demo</button></div>
+          </article>
+          <article class="mode-card">
+            <img src="beeld/bim.jpg" alt="" loading="lazy">
+            <h2>BIM-model</h2>
+            <p>Loop op ware schaal rond in je eigen model. Klik op een bouwdeel en je ziet de BIM-gegevens.</p>
+            <p class="meta">IFC 2x3 of IFC4, bijvoorbeeld uit Revit</p>
+            <div class="row"><button class="btn" id="newBim">Nieuw BIM-project</button><button class="btn ghost" id="demoBim">Bekijk de demo</button></div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap block mine projects">
         <div class="ph"><h2>Mijn projecten</h2><button class="btn" id="openFileBtn">Bestand openen…</button></div>
-        <p class="hint">Je projecten worden automatisch in deze browser bewaard. Exporteer regelmatig: dat bestand is je back-up, je kan het op de VR-bril zetten en je kan het hier opnieuw openen om verder te werken.</p>
+        <p class="hint">Je projecten blijven in deze browser bewaard. Exporteer ze regelmatig: dat bestand is je back-up en je kan het hier opnieuw openen.</p>
         <div class="plist" id="projList"></div>
-        <div class="drophint">Sleep hier een geëxporteerd Werftour-bestand (.html of .zip), 360°-foto's, 360°-video's of een IFC-bestand naartoe.</div>
+        <div class="drophint">Sleep hier een Werftour-bestand (.html of .zip), 360°-foto's, 360°-video's of een IFC-bestand naartoe.</div>
+      </section>
+      <section class="wrap block safe">
+        <p class="hint safety"><b>Veiligheid in VR:</b> VR kan bewegingsziekte (motion sickness) veroorzaken. Gebruik VR zittend of in een vrije ruimte, zonder obstakels, trappen of mensen in de buurt. Stop meteen bij duizeligheid, misselijkheid, hoofdpijn of vermoeide ogen. Niet geschikt voor kinderen jonger dan 13 jaar. Volg ook de veiligheidsvoorschriften van je VR-bril.</p>
       </section>
     </div>
   </div>
@@ -457,7 +600,7 @@ input[type=file]{display:none}
         <div class="col" data-edit id="guideTools">
           <button class="btn small" id="addStep">+ Huidig beeld als stap</button>
           <div class="ttsbox" id="ttsBox"><b>Uitleg laten inspreken</b><p class="hint" id="ttsState"></p>
-            <div class="row"><select id="ttsVoiceSel" aria-label="Stem"><option value="nl_BE-nathalie-medium">Nathalie (Vlaams)</option><option value="nl_BE-rdh-medium">Rdh (Vlaams)</option></select><button class="btn small primary" id="ttsMake">🔊 Maak audio</button></div></div>
+            <div class="row"><select id="ttsVoiceSel" aria-label="Stem"><option value="nl_BE-nathalie-medium">Nathalie (Vlaams)</option><option value="nl_BE-rdh-medium">Rdh (Vlaams)</option></select><button class="btn small primary" id="ttsMake">Maak audio</button></div></div>
         </div>
       </section>
       <section class="sec" id="scenesSec">
@@ -557,8 +700,8 @@ input[type=file]{display:none}
         <button data-k="ArrowRight" aria-label="Draai rechts">↻</button>
       </div>
       <div class="editbar" id="editbar" hidden></div>
-      <button class="gstart" id="gStart" hidden></button>
-      <div class="garrow" id="gArrow" hidden><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#f07a2a"/><path d="M14 23h16M24 15l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kijk hierheen</span></div>
+      <nav class="dock" id="dock" aria-label="Haltes" hidden><button class="gstart" id="gStart" hidden></button><div class="halts" id="halts"></div><button class="again" id="againBtn" hidden></button><button class="sidebtn" id="sideBtn" aria-controls="side"></button></nav>
+      <div class="garrow" id="gArrow" hidden><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#a01f2c"/><path d="M14 23h16M24 15l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kijk hierheen</span></div>
       <div class="gbar" id="gBar" hidden>
         <div class="gtop"><span class="gstep" id="gStep"></span><b id="gTitle"></b><button id="gClose" aria-label="Rondleiding stoppen">✕</button></div>
         <p id="gText"></p>
@@ -599,19 +742,19 @@ input[type=file]{display:none}
 <script type="application/json" id="demo-tour">
 {"demo":true,"kind":"tour","title":"Demo-rondleiding: bruggen en grondwerken","start":"brug","guideAutostart":true,"guideAuto":true,"tts":true,"route":[
 {"id":"r1","scene":"brug","view":{"yaw":0,"pitch":8},"title":"Welkom op de voetgangersbrug","text":"Welkom bij deze virtuele rondleiding. We staan midden op een voetgangersbrug boven een autosnelweg. Kijk gerust even rond. Klik daarna op Volgende, of wacht tot de rondleiding vanzelf verdergaat."},
-{"id":"r2","scene":"brug","view":{"yaw":2,"pitch":30},"hotspot":"h1","title":"Bogen en hangers","text":"Kijk omhoog. De twee schuine stalen bogen dragen het brugdek via dunne hangers. De hangers werken op trek, de bogen brengen de last als druk naar de landhoofden."},
-{"id":"r3","scene":"brug","view":{"yaw":84,"pitch":18},"hotspot":"h3","title":"Pyloon en verankering","text":"Rechts komen de bogen samen in de pyloon. Daar moet de horizontale component van de boogkracht opgevangen worden door de fundering."},
-{"id":"r4","scene":"brug","view":{"yaw":25,"pitch":10},"hotspot":"h2","open":true,"title":"Test jezelf","text":"Tijd voor een korte vraag. Welke kracht werkt hoofdzakelijk in de stalen bogen? Kies je antwoord in het venster."},
+{"id":"r2","scene":"brug","view":{"yaw":2,"pitch":30},"hotspot":"h1","title":"Kabels boven je hoofd","text":"Kijk omhoog. Deze rechte stalen kabels heten tuien. Ze lopen van het brugdek schuin omhoog naar één punt, de top van de pyloon. Daarom is dit een tuibrug."},
+{"id":"r3","scene":"brug","view":{"yaw":84,"pitch":18},"hotspot":"h3","title":"De pyloon","text":"Hier komen alle tuien samen in de pyloon. De pyloon staat op twee schuine benen en brengt de last van het brugdek naar de fundering."},
+{"id":"r4","scene":"brug","view":{"yaw":90,"pitch":16},"hotspot":"h2","open":true,"title":"Test jezelf","text":"Tijd voor een korte vraag. Welke kracht zit er in de kabels? Kies je antwoord in het venster en duid aan hoe zeker je bent."},
 {"id":"r5","scene":"grond","view":{"yaw":-8,"pitch":-32},"hotspot":"g1","title":"Grondwerken","text":"We zijn nu op een terrein in uitvoering. De bandensporen tonen waar zware machines gereden hebben. Deze losse toplaag moet nog verdicht worden voor er een fundering op kan komen."},
 {"id":"r6","scene":"grond","view":{"yaw":130,"pitch":0},"hotspot":"g2","title":"Gronddepot","text":"Achteraan ligt een gronddepot. Uitgegraven grond wordt hier tijdelijk opgeslagen. Denk aan de regels voor grondverzet: is er een technisch verslag?"},
 {"id":"r7","scene":"venetie","view":{"yaw":-10,"pitch":-30},"hotspot":"v2","title":"Een boog in metselwerk","text":"Tot slot een gemetselde brug in Venetië. Metselwerk kan nauwelijks trek opnemen. De boogvorm zorgt ervoor dat de belasting als druk naar de oevers gaat. Dit is het einde van de rondleiding."}
 ],"scenes":[
-{"id":"brug","kind":"pano","name":"Voetgangersbrug over de snelweg","description":"Stalen boogbrug met hangers boven een autosnelweg.","image":"pano/pedestrian_overpass.jpg","yaw":0,"pitch":5,"hotspots":[
- {"id":"h1","type":"info","yaw":2,"pitch":34,"title":"Bogen en hangers","text":"De twee schuine stalen bogen dragen het brugdek via dunne hangers (tuien).\n\nHet dek hangt aan de hangers, die op trek werken. De bogen brengen de last als druk naar de landhoofden."},
- {"id":"h2","type":"quiz","yaw":28,"pitch":14,"title":"Vraag: krachtswerking","question":"Welke kracht werkt hoofdzakelijk in de stalen bogen van deze brug?","options":["Druk","Trek","Torsie"],"correct":0,"explain":"Een boog brengt verticale last als drukkracht naar de opleggingen. De hangers daarentegen werken op trek."},
- {"id":"h3","type":"info","yaw":88,"pitch":24,"title":"Pyloon en verankering","text":"Hier komen de bogen samen in een pyloon. Let op hoe de horizontale component van de boogkracht in de fundering wordt opgevangen."},
+{"id":"brug","kind":"pano","name":"Voetgangersbrug over de snelweg","description":"Tuibrug voor voetgangers boven een autosnelweg.","image":"pano/pedestrian_overpass.jpg","yaw":0,"pitch":5,"hotspots":[
+ {"id":"h1","type":"info","yaw":2,"pitch":27,"title":"Tuien","text":"Deze rechte stalen kabels heten tuien. Ze lopen van het brugdek schuin omhoog naar de top van de pyloon.\n\nVolg één kabel met je ogen: waar begint hij, en waar eindigt hij?"},
+ {"id":"h2","type":"quiz","yaw":57,"pitch":32,"title":"Vraag: kabels","question":"Welke kracht zit er in de kabels?","options":["Druk","Trek","Buiging"],"correct":1,"explain":"Het brugdek hangt met de kabels aan de pyloon. Een slanke kabel kan enkel trek opnemen: duw je erop, dan knikt hij uit. De pyloon brengt de last als druk naar de fundering."},
+ {"id":"h3","type":"info","yaw":88,"pitch":24,"title":"Pyloon","text":"Hier komen de tuien samen. De schuine kabels trekken aan de pyloon en aan het brugdek. In het brugdek geeft dat ook een drukkracht."},
  {"id":"h4","type":"info","yaw":-62,"pitch":-36,"title":"Leuning en randafwerking","text":"Leuning met staande stijlen en horizontale kabels. Controleer: hoogte minstens 1,0 m en geen opstapmogelijkheid voor kinderen."},
- {"id":"h8","type":"web","yaw":-30,"pitch":-8,"title":"Meer over boogbruggen","text":"Achtergrond over de krachtswerking in boogbruggen.","url":"https://nl.wikipedia.org/wiki/Boogbrug"},
+ {"id":"h8","type":"web","yaw":-30,"pitch":-8,"title":"Meer over tuibruggen","text":"Achtergrond over de krachtswerking in tuibruggen (Engelstalig).","url":"https://en.wikipedia.org/wiki/Cable-stayed_bridge"},
  {"id":"h5","type":"link","yaw":-88,"pitch":-4,"title":"Naar de grondwerken","target":"grond"},
  {"id":"h6","type":"link","yaw":92,"pitch":-8,"title":"Naar de brug in Venetië","target":"venetie"}]},
 {"id":"grond","kind":"pano","name":"Grondwerken: geëgaliseerd terrein","description":"Uitgegraven en geëgaliseerde zone met gronddepots.","image":"pano/quarry_01.jpg","yaw":0,"pitch":-10,"hotspots":[
@@ -629,9 +772,9 @@ input[type=file]{display:none}
 
 <script type="application/json" id="demo-video">
 {"demo":true,"kind":"video","title":"Demo 360°-video: van brug naar werf","start":"vid1","autoNext":true,"guideAutostart":false,"route":[],"scenes":[
-{"id":"vid1","kind":"video","name":"Deel 1: brug en grondwerken","description":"Korte demovideo (24 s) gemaakt uit twee 360°-foto's.","video":"video/demo-360.mp4","duration":24,"yaw":0,"pitch":8,"chapters":[{"t":0,"title":"De boogbrug"},{"t":12,"title":"De grondwerken"}],"hotspots":[
- {"id":"t1","type":"info","yaw":2,"pitch":30,"t0":1,"t1":10,"title":"Bogen en hangers","text":"De schuine stalen bogen dragen het brugdek via dunne hangers. De hangers werken op trek, de bogen op druk."},
- {"id":"t2","type":"quiz","yaw":26,"pitch":12,"t0":6,"t1":11,"pause":true,"title":"Vraag: krachtswerking","question":"Welke kracht werkt hoofdzakelijk in de stalen bogen?","options":["Druk","Trek","Torsie"],"correct":0,"explain":"Een boog brengt verticale last als drukkracht naar de opleggingen. De hangers werken op trek."},
+{"id":"vid1","kind":"video","name":"Deel 1: brug en grondwerken","description":"Korte demovideo (24 s) gemaakt uit twee 360°-foto's.","video":"video/demo-360.mp4","duration":24,"yaw":0,"pitch":8,"chapters":[{"t":0,"title":"De tuibrug"},{"t":12,"title":"De grondwerken"}],"hotspots":[
+ {"id":"t1","type":"info","yaw":2,"pitch":27,"t0":1,"t1":10,"title":"Tuien","text":"Deze rechte stalen kabels heten tuien. Ze lopen van het brugdek schuin omhoog naar de top van de pyloon."},
+ {"id":"t2","type":"quiz","yaw":24,"pitch":30,"t0":6,"t1":11,"pause":true,"title":"Vraag: kabels","question":"Welke kracht zit er in de kabels?","options":["Druk","Trek","Buiging"],"correct":1,"explain":"Het brugdek hangt met de kabels aan de pyloon. Een slanke kabel kan enkel trek opnemen: duw je erop, dan knikt hij uit."},
  {"id":"t3","type":"info","yaw":-8,"pitch":-35,"t0":14,"t1":23,"title":"Bandensporen en verdichting","text":"Hier is zwaar materieel gepasseerd. De losse toplaag moet nog verdicht worden voor er een fundering op komt."},
  {"id":"t4","type":"quiz","yaw":40,"pitch":-12,"t0":17,"t1":23.5,"pause":true,"title":"Vraag: draagkracht","question":"Met welke proef controleer je op de werf de draagkracht van een verdichte laag?","options":["Plaatproef","Slumpproef","Proctorproef"],"correct":0,"explain":"De plaatproef meet de samendrukbaarheidsmodulus ter plaatse. De Proctorproef gebeurt in het labo, de slumpproef gaat over beton."}]}
 ]}
@@ -669,13 +812,13 @@ const deg = THREE.MathUtils.degToRad, rad = THREE.MathUtils.radToDeg, clamp = TH
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
 const EYE = 1.65;
 const TYPES = {
-  info: { icon: "i", label: "Info", desc: "Tekst, foto of plan", color: "#1f6fb2" },
-  quiz: { icon: "?", label: "Vraag", desc: "Meerkeuzevraag", color: "#8a4fbf" },
-  link: { icon: "→", label: "Ga naar", desc: "Naar ander standpunt", color: "#2f7d4a" },
-  audio: { icon: "♪", label: "Audio", desc: "Geluidsfragment", color: "#0f7c80" },
-  video: { icon: "▶", label: "Video", desc: "Videofragment", color: "#b8432f" },
-  doc: { icon: "≡", label: "Document", desc: "PDF, bv. een plan", color: "#5b6670" },
-  web: { icon: "↗", label: "Website", desc: "Link naar een site", color: "#2a5db0" }
+  info: { icon: "i", label: "Info", desc: "Tekst, foto of plan", color: "#1d5fd1" },
+  quiz: { icon: "?", label: "Vraag", desc: "Meerkeuzevraag", color: "#a01f2c" },
+  link: { icon: "→", label: "Ga naar", desc: "Naar ander standpunt", color: "#15191b" },
+  audio: { icon: "♪", label: "Audio", desc: "Geluidsfragment", color: "#15191b" },
+  video: { icon: "▶", label: "Video", desc: "Videofragment", color: "#15191b" },
+  doc: { icon: "≡", label: "Document", desc: "PDF, bv. een plan", color: "#15191b" },
+  web: { icon: "↗", label: "Website", desc: "Link naar een site", color: "#15191b" }
 };
 const MEDIA = {
   audio: { accept: "audio/*", max: 15, what: "audiobestand" },
@@ -1090,6 +1233,74 @@ function positionMarkers() {
   }
 }
 
+/* ---------- view mode: the image fills the window, the bar at the bottom lists the stops ---------- */
+let sideOpen = false;
+function renderDock() {
+  const viewing = mode === "view";
+  $("#main").classList.toggle("viewing", viewing); $("#main").classList.toggle("sideopen", viewing && sideOpen);
+  $("#dock").hidden = !viewing || guide.on || !cur;
+  if ($("#dock").hidden) return;
+  const el = $("#halts"); el.innerHTML = "";
+  if (tour.scenes.length > 1) for (const s of tour.scenes) {
+    const b = document.createElement("button"); b.textContent = s.name || "Zonder naam"; b.setAttribute("aria-current", s === cur);
+    b.onclick = () => { if (s === cur) return; closeCard(); go(s.id); }; el.appendChild(b);
+  }
+  $("#againBtn").hidden = !again.size;
+  $("#againBtn").textContent = again.size === 1 ? "1 vraag komt terug" : `${again.size} vragen komen terug`;
+  $("#sideBtn").textContent = sideOpen ? "Overzicht sluiten" : "Overzicht"; $("#sideBtn").setAttribute("aria-expanded", sideOpen);
+}
+$("#sideBtn").onclick = () => { sideOpen = !sideOpen; render(); };
+$("#againBtn").onclick = () => startReview();
+/* the panels at the bottom change in height; other panels stay above them */
+const barSize = new ResizeObserver(() => { stage.style.setProperty("--vb", $("#vbar").offsetHeight + "px"); stage.style.setProperty("--gb", $("#gBar").offsetHeight + "px"); });
+barSize.observe($("#vbar")); barSize.observe($("#gBar"));
+
+/* ---------- questions: answer + how sure you are; wrong or unsure ones come back at the end ---------- */
+const SURE = ["Gok", "Twijfel", "Zeker"];
+let again = new Set();
+const review = { on: false, hold: false, list: [], i: 0 };
+function recordAnswer(h, i, conf) {
+  const ok = i === +h.correct, sure = conf === "Zeker";
+  if (!(h.id in answers)) { answers[h.id] = ok; samenSend({ t: "ans", hs: h.id, ok, conf, title: h.title || "Vraag" }); }
+  if (ok && sure) again.delete(h.id); else again.add(h.id);
+  if (review.on) return ok && sure ? "Deze vraag heb je nu onder de knie." : "Deze vraag blijft nog in je lijst staan.";
+  if (ok) return sure ? "Je was zeker en je had gelijk." : "Je had gelijk, maar je was niet zeker. Op het einde kan je deze vraag herhalen.";
+  return sure ? "Je was zeker, maar het klopt niet. Lees de uitleg goed na. Op het einde kan je deze vraag herhalen." : "Je twijfelde al. Op het einde kan je deze vraag herhalen.";
+}
+const againLabel = () => again.size === 1 ? "Herhaal 1 vraag" : `Herhaal ${again.size} vragen`;
+function startReview() {
+  stopGuide(); closeCard();
+  review.list = tour.scenes.flatMap(s => s.hotspots.filter(h => again.has(h.id)).map(h => ({ s, h })));
+  review.i = -1; review.on = review.list.length > 0;
+  if (review.on) reviewNext();
+}
+async function reviewNext() {
+  review.i++;
+  if (review.i >= review.list.length) {
+    review.on = false; closeCard(); render();
+    const t = again.size ? (again.size === 1 ? "Eén vraag zit" : `${again.size} vragen zitten`) + " er nog niet vast in." : "Je kende nu alle vragen.";
+    if (renderer.xr.isPresenting) { showXRMenu(t + " Kijk zelf verder rond."); return; }
+    const b = $("#cardBody");
+    b.innerHTML = `<h3>Klaar met herhalen</h3><p></p><div class="row">${again.size ? '<button class="btn primary" id="rAgain"></button>' : ""}<button class="btn" id="rClose">Verder rondkijken</button></div>`;
+    b.querySelector("p").textContent = t;
+    if (again.size) { $("#rAgain").textContent = againLabel(); $("#rAgain").onclick = startReview; }
+    $("#rClose").onclick = closeCard; $("#card").hidden = false; return;
+  }
+  const { s, h } = review.list[review.i], n = review.i;
+  review.hold = true;
+  try { closeCard(); if (cur !== s) await go(s.id); } finally { review.hold = false; }
+  if (!review.on || review.i !== n || cur !== s) return;
+  if (isVideo(s) && h.t0 != null) { vid.pause(); vid.currentTime = h.t0 + 0.05; vState.lastT = h.t0 + 0.05; vState.fired.add(h.id); }
+  lookAt(h);
+  if (renderer.xr.isPresenting) faceInXR({ scene: s.id, hotspot: h.id, view: {} });
+  activate(h);
+}
+function lookAt(h) {
+  if (!h.pos) { yaw = h.yaw; pitch = clamp(h.pitch, -60, 60); return; }
+  if (view === "orbit") { orbit.target.fromArray(h.pos); return; }
+  const d = tmp.fromArray(h.pos).sub(player); yaw = rad(Math.atan2(d.x, -d.z)); pitch = clamp(rad(Math.atan2(d.y - EYE, Math.hypot(d.x, d.z))), -60, 60);
+}
+
 /* ---------- opening an icon ---------- */
 function dataUrlToBlob(d) {
   const [head, b64] = d.split(","); const mime = (head.match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
@@ -1109,28 +1320,49 @@ function activate(h) {
   blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = [];
   const add = (tag, props = {}) => { const el = Object.assign(document.createElement(tag), props); body.appendChild(el); return el; };
   add("h3", { textContent: h.title || TYPES[h.type].label });
-  let mediaEl = null;
+  let mediaEl = null, row = null;
   if (h.type === "info") {
     if (h.image) add("img", { src: h.image, alt: h.title || "" });
     if (h.text) add("p", { textContent: h.text });
   } else if (h.type === "quiz") {
     openQuiz = h;
-    add("p", { textContent: h.question || "" });
-    const opts = add("div", { className: "opts" });
-    const fb = add("p", { className: "fb", hidden: true });
-    const ex = add("p", { hidden: true, textContent: h.explain || "" });
+    body.firstChild.remove();
+    if (review.on || h.title) add("p", { className: "topic", textContent: (review.on ? `Herhaling ${review.i + 1} van ${review.list.length}` : h.title) });
+    add("h3", { textContent: h.question || h.title || TYPES.quiz.label });
+    let pick = null, conf = null, shown = false;
+    const opts = add("div", { className: "opts" }), byIndex = {};
+    const sureBox = add("div", { className: "surebox" }); sureBox.setAttribute("role", "group"); sureBox.setAttribute("aria-label", "Hoe zeker ben je?");
+    sureBox.innerHTML = '<span>Hoe zeker ben je?</span><div class="sure"></div>';
+    const check = add("button", { className: "btn primary" });
+    const sync = () => {
+      for (const i in byIndex) byIndex[i].setAttribute("aria-pressed", +i === pick);
+      for (const b of sureBox.querySelectorAll("button")) b.setAttribute("aria-pressed", b.textContent === conf);
+      check.disabled = pick == null || !conf;
+      check.textContent = pick == null ? "Kies eerst een antwoord" : !conf ? "Duid aan hoe zeker je bent" : "Toon het antwoord";
+    };
+    const reveal = () => {
+      if (shown || pick == null || !conf) return; shown = true;
+      const ok = pick === +h.correct, tip = recordAnswer(h, pick, conf);
+      for (const i in byIndex) { byIndex[i].disabled = true; byIndex[i].removeAttribute("aria-pressed"); }
+      if (!ok) byIndex[pick]?.classList.add("bad"); byIndex[+h.correct]?.classList.add("ok");
+      sureBox.remove(); check.remove();
+      const fb = document.createElement("p"); fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = ok ? "Juist." : "Niet juist."; fb.tabIndex = -1;
+      const ex = document.createElement("p"); ex.textContent = h.explain || ""; ex.hidden = !h.explain;
+      const tp = document.createElement("p"); tp.className = "hint"; tp.textContent = tip;
+      row.before(fb, ex, tp);
+      if (review.on) { const n = Object.assign(document.createElement("button"), { className: "btn primary", textContent: review.i < review.list.length - 1 ? "Volgende vraag" : "Afronden" }); n.onclick = reviewNext; row.prepend(n); }
+      if (body.contains(fb)) fb.focus({ preventScroll: true });
+      render();
+    };
     (h.options || []).forEach((o, i) => {
       if (!o) return;
-      const b = document.createElement("button"); b.className = "opt"; b.textContent = "ABC"[i] + ". " + o;
-      b.addEventListener("click", () => {
-        if (!fb.hidden) return;
-        const ok = i === +h.correct; if (!(h.id in answers)) { answers[h.id] = ok; samenSend({ t: "ans", hs: h.id, ok, title: h.title || "Vraag" }); }
-        b.classList.add(ok ? "ok" : "bad"); opts.children[+h.correct]?.classList.add("ok");
-        fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = ok ? "Juist." : "Niet juist.";
-        ex.hidden = !h.explain; render();
-      });
-      opts.appendChild(b);
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = o;
+      b.addEventListener("click", () => { if (!shown) { pick = i; sync(); } });
+      byIndex[i] = b; opts.appendChild(b);
     });
+    for (const c of SURE) { const b = document.createElement("button"); b.className = "opt"; b.textContent = c; b.addEventListener("click", () => { if (!shown) { conf = c; sync(); } }); sureBox.lastChild.appendChild(b); }
+    check.onclick = reveal; sync();
+    body.answerQuiz = (i, c) => { pick = i; conf = c; reveal(); };   /* used by the card in VR */
   } else if (h.type === "audio" || h.type === "video") {
     if (h.media) { mediaEl = add(h.type, { src: h.media, controls: true, playsInline: true }); if (!xr) mediaEl.play().catch(() => {}); }
     else add("p", { className: "hint", textContent: "Er is nog geen bestand gekozen voor dit icoontje." });
@@ -1143,10 +1375,10 @@ function activate(h) {
     if (h.text) add("p", { textContent: h.text });
     if (h.url) { add("a", { className: "btn primary", href: h.url, target: "_blank", rel: "noopener", textContent: "Open de website ↗" }); add("span", { className: "url", textContent: h.url }); }
   }
-  const row = add("div", { className: "row" });
-  const close = Object.assign(document.createElement("button"), { className: "btn", textContent: "Sluiten" });
+  row = add("div", { className: "row" });
+  const close = Object.assign(document.createElement("button"), { className: "btn", textContent: review.on ? "Stoppen met herhalen" : "Sluiten" });
   close.onclick = closeCard; row.appendChild(close);
-  sideOwner = body.firstChild; $("#card").classList.add("side"); $("#card").hidden = false; close.focus({ preventScroll: true }); renderMarkers(); positionMarkers();
+  sideOwner = body.firstChild; $("#card").classList.add("side"); $("#card").hidden = false; (body.querySelector(".opt") || close).focus({ preventScroll: true }); renderMarkers(); positionMarkers();
   if (xr) {
     if (h.type === "quiz") showXRQuiz(h, body);
     else if (h.type === "video" && mediaEl) showXRVideo(mediaEl, h.title, h);
@@ -1159,6 +1391,7 @@ function activate(h) {
 let sideOwner = null;
 new MutationObserver(() => { if (sideOwner && !$("#cardBody").contains(sideOwner)) { sideOwner = null; $("#card").classList.remove("side"); } }).observe($("#cardBody"), { childList: true });
 function closeCard() {
+  if (!review.hold) review.on = false;
   openQuiz = null; openHs = null;
   $("#cardBody").querySelectorAll("audio,video").forEach(m => { try { m.pause(); } catch (e) {} });
   const wasSide = $("#card").classList.contains("side");
@@ -1376,8 +1609,7 @@ function renderSide() {
     b.querySelector(".coord").textContent = h.pos ? `peil ${fmt(h.pos[1])}` : isVideo(cur) && h.t0 != null ? fmtT(h.t0) : `${Math.round(h.yaw)}°`;
     b.addEventListener("click", () => {
       if (isVideo(cur) && h.t0 != null) { vid.currentTime = h.t0 + 0.05; vState.lastT = h.t0 + 0.05; }
-      if (h.pos) { if (view === "orbit") orbit.target.fromArray(h.pos); else { const d = tmp.fromArray(h.pos).sub(player); yaw = rad(Math.atan2(d.x, -d.z)); pitch = clamp(rad(Math.atan2(d.y - EYE, Math.hypot(d.x, d.z))), -60, 60); } }
-      else { yaw = h.yaw; pitch = clamp(h.pitch, -60, 60); }
+      lookAt(h);
       if (mode === "edit") { selHs = h; moving = false; render(); } else activate(h);
     });
     hnodes.push(b);
@@ -1849,6 +2081,7 @@ function ago(t) {
 async function renderHome() {
   const metas = (await lib.all("meta")).sort((a, b) => b.updated - a.updated);
   const el = $("#projList"); el.innerHTML = "";
+  $("#home .home-in").classList.toggle("has-projects", metas.length > 0);
   if (!metas.length) { el.innerHTML = '<div class="pempty">Nog geen projecten. Start hierboven een nieuwe rondleiding of een BIM-project.</div>'; return; }
   for (const m of metas) {
     const row = document.createElement("div"); row.className = "prow";
@@ -1887,6 +2120,7 @@ function newProject(kind) {
 }
 $("#newTour").onclick = async () => { await openProject(newProject("tour"), { mode: "edit" }); await saveNow(); $("#tourTitle").focus(); $("#tourTitle").select(); };
 $("#newBim").onclick = async () => { await openProject(newProject("bim"), { mode: "edit" }); await saveNow(); };
+$("#heroDemo").onclick = () => $("#demoTour").click();
 $("#demoTour").onclick = () => openProject(JSON.parse($("#demo-tour").textContent), { mode: "view" });
 $("#demoBim").onclick = () => openProject(JSON.parse($("#demo-bim").textContent), { mode: "view" });
 $("#newVideo").onclick = async () => { await openProject(newProject("video"), { mode: "edit" }); await saveNow(); };
@@ -1908,7 +2142,7 @@ async function openProject(t, { mode: m } = {}) {
   if (!tour.kind) tour.kind = tour.scenes.length && tour.scenes.every(isModel) ? "bim" : "tour";
   for (const s of tour.scenes) { s.hotspots = s.hotspots || []; if (!s.kind) s.kind = s.model ? "model" : "pano"; }
   Object.keys(modelCache).forEach(k => delete modelCache[k]);
-  answers = {}; selHs = null; selStep = null; moving = false; clearStage(); resetVideo();
+  answers = {}; again = new Set(); review.on = false; sideOpen = tour.kind === "bim" && innerWidth > 760; selHs = null; selStep = null; moving = false; clearStage(); resetVideo();
   viewerOnly = !!tour.viewerOnly;
   mode = viewerOnly ? "view" : (m || (tour.scenes.length ? "view" : "edit"));
   screen = "app"; $("#home").hidden = true; $("#main").hidden = false;
@@ -2001,7 +2235,7 @@ function showXRText(title, lines, h) {
   g.fillStyle = "rgba(20,26,31,.95)"; g.fillRect(0, 0, 1024, 640); g.fillStyle = "#fff"; g.font = "600 52px sans-serif"; g.fillText(title || "", 48, 90);
   g.font = "36px sans-serif"; let y = 160;
   for (const para of lines) { const words = String(para ?? "").split(" "); let line = ""; for (const w of words) { if (g.measureText(line + w).width > 920) { g.fillText(line, 48, y); y += 46; line = ""; } line += w + " "; } g.fillText(line, 48, y); y += 46; if (y > 600) break; }
-  g.fillStyle = "#f07a2a"; g.font = "600 30px sans-serif"; g.fillText("Trigger: sluiten", 48, 620);
+  g.fillStyle = "#e88a92"; g.font = "600 30px sans-serif"; g.fillText("Trigger: sluiten", 48, 620);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   xrCard = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false }));
   if (h) placeBeside(xrCard, h); else placeInFront(xrCard);
@@ -2017,28 +2251,28 @@ function showXRVideo(videoEl, title, h) {
 function showXRQuiz(h, body) {
   hideXRCard();
   const W = 1024, opts = (h.options || []).map((o, i) => ({ o, i })).filter(x => x.o);
-  let chosen = null, hover = null;
+  let chosen = null, pend = null, hover = null;
   const draw = () => {
     const m = document.createElement("canvas").getContext("2d");
     m.font = "36px sans-serif"; const q = wrapLines(m, h.question || "", 930);
     m.font = "600 34px sans-serif"; const ol = opts.map(x => wrapLines(m, "ABC"[x.i] + ".  " + x.o, 860).slice(0, 3));
     m.font = "32px sans-serif"; const ex = chosen != null && h.explain ? wrapLines(m, h.explain, 930).slice(0, 8) : [];
-    let H = 120 + q.length * 46 + 24 + ol.reduce((a, l) => a + l.length * 42 + 40 + 16, 0) + (chosen != null ? 70 + ex.length * 42 + 20 : 0) + 120;
+    let H = 120 + q.length * 46 + 24 + ol.reduce((a, l) => a + l.length * 42 + 40 + 16, 0) + (chosen != null ? 70 + ex.length * 42 + 20 : pend != null ? 170 : 0) + 120;
     const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), btns = [];
     g.fillStyle = "rgba(20,26,31,.97)"; g.beginPath(); g.roundRect(0, 0, W, H, 28); g.fill();
-    g.fillStyle = "#8b5cf6"; g.fillRect(0, 0, W, 10);
     g.fillStyle = "#fff"; g.font = "600 46px sans-serif"; g.fillText(fitText(g, h.title || "Vraag", 930), 46, 80);
     g.font = "36px sans-serif"; let y = 140; q.forEach(l => { g.fillText(l, 46, y); y += 46; }); y += 10;
     opts.forEach((x, k) => {
       const lines = ol[k], bh = lines.length * 42 + 40, ok = x.i === +h.correct;
       let fill = "rgba(255,255,255,.12)", col = "#fff";
       if (chosen != null) { if (ok) { fill = "#1f7a3d"; } else if (x.i === chosen) { fill = "#9b2c2c"; } else { col = "rgba(255,255,255,.55)"; } }
+      else if (pend === x.i) { fill = "#fff"; col = "#15191b"; }
       else if (hover === x.i) fill = "#3d4a55";
       if (chosen == null && hover === x.i) { g.fillStyle = "#fff"; g.beginPath(); g.roundRect(40, y - 6, W - 80, bh + 12, 18); g.fill(); }
       g.fillStyle = fill; g.beginPath(); g.roundRect(46, y, W - 92, bh, 14); g.fill();
       g.fillStyle = col; g.font = "600 34px sans-serif"; lines.forEach((l, j) => g.fillText(l, 76, y + 48 + j * 42));
       if (chosen != null && (ok || x.i === chosen)) { g.textAlign = "right"; g.fillText(ok ? "✓" : "✗", W - 76, y + 48); g.textAlign = "left"; }
-      if (chosen == null) btns.push({ x: 46, y, w: W - 92, h: bh, id: x.i, fn: () => answer(x.i) });
+      if (chosen == null) btns.push({ x: 46, y, w: W - 92, h: bh, id: x.i, fn: () => { pend = x.i; rebuild(); } });
       y += bh + 16;
     });
     if (chosen != null) {
@@ -2046,19 +2280,28 @@ function showXRQuiz(h, body) {
       g.fillStyle = good ? "#5ee08a" : "#ff8f80"; g.font = "600 40px sans-serif"; g.fillText(good ? "Juist!" : "Niet juist. Het juiste antwoord is " + "ABC"[+h.correct] + ".", 46, y + 50); y += 70;
       g.fillStyle = "rgba(255,255,255,.9)"; g.font = "32px sans-serif"; ex.forEach(l => { g.fillText(l, 46, y + 30); y += 42; }); y += 20;
     }
+    if (chosen == null && pend != null) {
+      g.fillStyle = "#fff"; g.font = "600 34px sans-serif"; g.fillText("Hoe zeker ben je?", 46, y + 40);
+      SURE.forEach((c, k) => {
+        const x = 46 + k * 316, w = 300, by = y + 62;
+        if (hover === c) { g.fillStyle = "#fff"; g.beginPath(); g.roundRect(x - 6, by - 6, w + 12, 88, 18); g.fill(); }
+        g.fillStyle = hover === c ? "#3d4a55" : "rgba(255,255,255,.12)"; g.beginPath(); g.roundRect(x, by, w, 76, 14); g.fill();
+        g.fillStyle = "#fff"; g.textAlign = "center"; g.fillText(c, x + w / 2, by + 50); g.textAlign = "left";
+        btns.push({ x, y: by, w, h: 76, id: c, fn: () => answer(pend, c) });
+      });
+      y += 170;
+    }
     const cy = H - 104, cw = 360;
     g.fillStyle = hover === "close" ? "#fff" : "transparent"; g.beginPath(); g.roundRect(W - 46 - cw - 6, cy - 6, cw + 12, 84, 18); g.fill();
-    g.fillStyle = chosen != null ? "#e2600c" : hover === "close" ? "#3d4a55" : "rgba(255,255,255,.14)"; g.beginPath(); g.roundRect(W - 46 - cw, cy, cw, 72, 14); g.fill();
-    g.fillStyle = "#fff"; g.font = "600 34px sans-serif"; g.textAlign = "center"; g.fillText(chosen != null ? "Sluiten ✓" : "Sluiten", W - 46 - cw / 2, cy + 48); g.textAlign = "left";
-    if (chosen == null) { g.fillStyle = "rgba(255,255,255,.5)"; g.font = "26px sans-serif"; g.fillText("Richt op een antwoord en druk op de trigger.", 46, cy + 46); }
-    btns.push({ x: W - 46 - cw, y: cy, w: cw, h: 72, id: "close", fn: () => closeCard() });
+    g.fillStyle = chosen != null ? "#a01f2c" : hover === "close" ? "#3d4a55" : "rgba(255,255,255,.14)"; g.beginPath(); g.roundRect(W - 46 - cw, cy, cw, 72, 14); g.fill();
+    g.fillStyle = "#fff"; g.font = "600 34px sans-serif"; g.textAlign = "center"; g.fillText(chosen != null ? (review.on ? "Verder ▶" : "Sluiten ✓") : "Sluiten", W - 46 - cw / 2, cy + 48); g.textAlign = "left";
+    if (chosen == null && pend == null) { g.fillStyle = "rgba(255,255,255,.5)"; g.font = "26px sans-serif"; g.fillText("Richt op een antwoord en druk op de trigger.", 46, cy + 46); }
+    btns.push({ x: W - 46 - cw, y: cy, w: cw, h: 72, id: "close", fn: () => (chosen != null && review.on ? reviewNext() : closeCard()) });
     return { c, H, btns };
   };
-  const answer = i => {
-    chosen = i; const ok = i === +h.correct;
-    const dom = body.querySelectorAll(".opt")[opts.findIndex(x => x.i === i)];
-    if (dom) dom.click();   /* the page card records the answer, the score and tells the teacher */
-    else if (!(h.id in answers)) { answers[h.id] = ok; samenSend({ t: "ans", hs: h.id, ok, title: h.title || "Vraag" }); }
+  const answer = (i, conf) => {
+    chosen = i; hover = null;
+    body.answerQuiz(i, conf);   /* the page card records the answer, the score and tells the teacher */
     rebuild(); render();
   };
   const rebuild = () => {
@@ -2265,8 +2508,9 @@ vid.addEventListener("ended", () => {
   const q = tour.scenes.flatMap(s => s.hotspots).filter(h => h.type === "quiz");
   const done = q.filter(h => h.id in answers), good = done.filter(h => answers[h.id]);
   const b = $("#cardBody");
-  b.innerHTML = `<h3>Einde van de video</h3><p></p><div class="row"><button class="btn primary" id="vAgain">Opnieuw bekijken</button><button class="btn" id="vClose">Sluiten</button></div>`;
+  b.innerHTML = `<h3>Einde van de video</h3><p></p><div class="row">${again.size ? '<button class="btn primary" id="vReview"></button>' : ""}<button class="btn" id="vAgain">Opnieuw bekijken</button><button class="btn" id="vClose">Sluiten</button></div>`;
   b.querySelector("p").textContent = (done.length ? `Vragen: ${good.length} van ${done.length} juist beantwoord. ` : "") + "Je kan de tijdlijn gebruiken om een stuk opnieuw te bekijken.";
+  if (again.size) { $("#vReview").textContent = againLabel(); $("#vReview").onclick = startReview; }
   $("#vAgain").onclick = async () => { closeCard(); const firstV = tour.scenes.find(isVideo); if (firstV && firstV !== cur) await go(firstV.id); else { vid.currentTime = 0; } playVideo(); };
   $("#vClose").onclick = closeCard; $("#card").hidden = false;
 });
@@ -2478,8 +2722,9 @@ function endGuide() {
   const q = tour.scenes.flatMap(s => s.hotspots).filter(h => h.type === "quiz");
   const done = q.filter(h => h.id in answers), good = done.filter(h => answers[h.id]);
   const b = $("#cardBody");
-  b.innerHTML = `<h3>Einde van de rondleiding</h3><p></p><div class="row"><button class="btn primary" id="eAgain">Opnieuw bekijken</button><button class="btn" id="eSelf">Zelf verder verkennen</button></div>`;
+  b.innerHTML = `<h3>Einde van de rondleiding</h3><p></p><div class="row">${again.size ? '<button class="btn primary" id="eReview"></button>' : ""}<button class="btn" id="eAgain">Opnieuw bekijken</button><button class="btn" id="eSelf">Zelf verder verkennen</button></div>`;
   b.querySelector("p").textContent = `Je hebt alle ${route().length} stappen gezien.` + (done.length ? ` Vragen: ${good.length} van ${done.length} juist beantwoord.` : "") + " Klik nu zelf op de icoontjes om verder te verkennen.";
+  if (again.size) { $("#eReview").textContent = againLabel(); $("#eReview").onclick = startReview; }
   $("#eAgain").onclick = () => { closeCard(); startGuide(0); }; $("#eSelf").onclick = closeCard;
   $("#card").hidden = false;
 }
@@ -2519,7 +2764,7 @@ function renderGuideBar() {
   const r = route(), on = guide.on, s = r[guide.i];
   $("#gBar").hidden = !on; stage.classList.toggle("guiding", on);
   $("#gStart").hidden = on || !r.length || mode !== "view" || screen !== "app" || !cur || !$("#vrBig").hidden;
-  $("#gStart").textContent = `▶ Start de rondleiding (${r.length} ${r.length === 1 ? "stap" : "stappen"})`;
+  $("#gStart").textContent = "Start de rondleiding";
   if (!on || !s) return;
   $("#gStep").textContent = `${guide.i + 1} / ${r.length}`;
   $("#gTitle").textContent = s.title || "";
@@ -2624,7 +2869,7 @@ function drawHand() {
   const B = (x, y, w, h, label, fn, style, disabled) => {
     const hov = !disabled && xrHandHover && xrHandHover.x >= x && xrHandHover.x <= x + w && xrHandHover.y >= y && xrHandHover.y <= y + h;
     if (hov) { g.fillStyle = "#fff"; g.beginPath(); g.roundRect(x - 6, y - 6, w + 12, h + 12, 20); g.fill(); }
-    g.fillStyle = disabled ? "rgba(255,255,255,.05)" : style === "primary" ? "#e2600c" : style === "danger" ? "rgba(255,120,100,.2)" : "rgba(255,255,255,.13)";
+    g.fillStyle = disabled ? "rgba(255,255,255,.05)" : style === "primary" ? "#a01f2c" : style === "danger" ? "rgba(255,120,100,.2)" : "rgba(255,255,255,.13)";
     g.beginPath(); g.roundRect(x, y, w, h, 16); g.fill();
     g.fillStyle = disabled ? "rgba(255,255,255,.3)" : style === "danger" ? "#ffb4a6" : "#fff";
     g.font = `600 ${h > 80 ? 38 : 32}px sans-serif`; g.textAlign = "center"; g.fillText(fitText(g, label, w - 24), x + w / 2, y + h / 2 + 13); g.textAlign = "left";
@@ -2636,7 +2881,7 @@ function drawHand() {
   if (st) {
     if (xrHandStep !== guide.i) { xrHandStep = guide.i; xrHandPage = 0; }
     g.fillStyle = "rgba(255,255,255,.15)"; g.fillRect(40, 116, 944, 8);
-    g.fillStyle = "#f07a2a"; g.fillRect(40, 116, 944 * (guide.i + 1) / r.length, 8);
+    g.fillStyle = "#e88a92"; g.fillRect(40, 116, 944 * (guide.i + 1) / r.length, 8);
     g.font = "600 28px sans-serif"; g.fillText(`STAP ${guide.i + 1} VAN ${r.length}` + (samen.on && samen.follow ? "  ·  DE DOCENT LEIDT" : ""), 40, 170);
     g.fillStyle = "#fff"; g.font = "600 44px sans-serif";
     const tl = wrapLines(g, st.title || "", 944).slice(0, 2); tl.forEach((l, i) => g.fillText(l, 40, 226 + i * 54));
@@ -2696,7 +2941,7 @@ function drawHand() {
       const hovSeek = xrHandHover && xrHandHover.x >= SX && xrHandHover.x <= SX + SW && xrHandHover.y >= SY && xrHandHover.y <= SY + SH;
       if (hovSeek) { g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 4; g.beginPath(); g.roundRect(SX - 6, SY - 6, SW + 12, SH + 12, 20); g.stroke(); }
       g.fillStyle = "rgba(255,255,255,.22)"; g.beginPath(); g.roundRect(SX + 16, ty - 9, SW - 32, 18, 9); g.fill();
-      g.fillStyle = "#f07a2a"; g.beginPath(); g.roundRect(SX + 16, ty - 9, Math.max(18, (SW - 32) * f), 18, 9); g.fill();
+      g.fillStyle = "#e88a92"; g.beginPath(); g.roundRect(SX + 16, ty - 9, Math.max(18, (SW - 32) * f), 18, 9); g.fill();
       for (const h of cur.hotspots) if (h.t0 != null) { g.fillStyle = (TYPES[h.type] || TYPES.info).color; g.beginPath(); g.arc(SX + 16 + (SW - 32) * clamp(h.t0 / d, 0, 1), ty, 11, 0, 7); g.fill(); }
       g.fillStyle = "#fff"; g.beginPath(); g.arc(SX + 16 + (SW - 32) * f, ty, 18, 0, 7); g.fill();
       btns.push({ x: SX, y: SY, w: SW, h: SH, fn: fx => { vid.currentTime = clamp((fx * SW - 16) / (SW - 32), 0, 1) * (vid.duration || 0); drawHand(); } });
@@ -2712,6 +2957,7 @@ function drawHand() {
         B(40, Y + 490, 460, 96, "⏮ Vorig hoofdstuk", () => jumpChapter(-1), "", ci < 0 && vid.currentTime < 3);
         B(524, Y + 490, 460, 96, ci + 1 < cs.length ? "Volgend hoofdstuk ⏭" : nxt ? "Volgend deel ▶" : "Volgend hoofdstuk ⏭", () => jumpChapter(1), "primary", ci + 1 >= cs.length && !nxt);
       } else B(524, Y + 338, 460, 80, "Volgend deel ▶", () => $("#vNext").click(), "", !nxt);
+      if (!samen.on && again.size) B(40, Y + (cs.length ? 604 : 440), 944, 80, againLabel(), startReview);
     }
   } else {
     xrHandStep = -1;
@@ -2720,8 +2966,9 @@ function drawHand() {
     wrapLines(g, msg, 944).slice(0, 8).forEach((l, i) => g.fillText(l, 40, 190 + i * 46));
     if (samen.on) B(40, 600, 944, 120, samen.follow ? "Zelf rondlopen" : "▶ Volg de docent", () => setFollow(!samen.follow), samen.follow ? "" : "primary");
     else if (r.length) B(40, 600, 944, 120, `▶ Start de rondleiding (${r.length} ${r.length === 1 ? "stap" : "stappen"})`, () => { xrHandMsg = ""; startGuide(0); }, "primary");
+    if (!samen.on && again.size) B(40, r.length ? 740 : 600, 944, 90, againLabel(), () => { xrHandMsg = ""; startReview(); });
   }
-  if (M && !st) B(40, 760, 944, 64, "Tunnelzicht bij bewegen: " + (comfort.vignOn ? "aan" : "uit"), () => { comfort.vignOn = !comfort.vignOn; try { localStorage.setItem("werftour-vign", comfort.vignOn ? "1" : "0"); } catch (e) {} drawHand(); });
+  if (M && !st) B(40, 850, 944, 64, "Tunnelzicht bij bewegen: " + (comfort.vignOn ? "aan" : "uit"), () => { comfort.vignOn = !comfort.vignOn; try { localStorage.setItem("werftour-vign", comfort.vignOn ? "1" : "0"); } catch (e) {} drawHand(); });
   g.fillStyle = "rgba(255,255,255,.45)"; g.font = "24px sans-serif";
   if (!st && xrHandChap < 0) wrapLines(g, "Richt met je rechterhand en druk op de trigger, of tik met je rechtercontroller op het scherm. Knop B of Y: scherm verbergen of tonen.", 944).slice(0, 2).forEach((l, i, arr) => g.fillText(l, 40, HH - 36 - (arr.length - 1 - i) * 32));
   xrHandBtns = btns; xrHandTex.needsUpdate = true;
@@ -3041,7 +3288,7 @@ function renderSamenBar() {
   el.hidden = !(S && S.samen && screen === "app"); if (el.hidden) return;
   const ready = S.conns.filter(r => r.ready && r.alive !== false);
   el.innerHTML = `<div class="sbh"><b>● Samen-les</b><span class="hint"></span><span class="sbcode"></span></div>
-    <div class="row"><button class="btn small" id="sbPoint">👉 Aanwijzen</button><button class="btn small" id="sbCall">Iedereen bij mij</button><button class="btn small" id="sbQr">QR-code</button><button class="btn small danger" id="sbStop">Les stoppen</button></div>
+    <div class="row"><button class="btn small" id="sbPoint">Aanwijzen</button><button class="btn small" id="sbCall">Iedereen bij mij</button><button class="btn small" id="sbQr">QR-code</button><button class="btn small danger" id="sbStop">Les stoppen</button></div>
     <div class="sbl"></div>`;
   el.querySelector(".hint").textContent = ready.length ? `${ready.length} ${ready.length === 1 ? "bril volgt" : "brillen verbonden"}` : "wachten op brillen…";
   el.querySelector(".sbcode").textContent = fmtCode(S.code);
@@ -3055,7 +3302,7 @@ function renderSamenBar() {
     const d = document.createElement("div"); const a = Object.values(r.answers || {}), good = a.filter(x => x).length;
     d.innerHTML = "<span></span><span class='hint'></span>";
     d.firstChild.textContent = (r.alive === false ? "○ " : r.follow === false ? "◐ " : "● ") + r.name;
-    d.lastChild.textContent = (r.alive === false ? "weg" : r.follow === false ? "loopt zelf" : "volgt") + (a.length ? ` · ${good}/${a.length} juist` : "");
+    d.lastChild.textContent = (r.alive === false ? "weg" : r.follow === false ? "loopt zelf" : "volgt") + (a.length ? ` · ${good}/${a.length} juist` : "") + (r.miss ? ` · ${r.miss} zeker maar fout` : "");
     list.appendChild(d);
   }
 }
@@ -3380,7 +3627,7 @@ function handleQuestConn(conn) {
     else if (m.t === "have") { row.state = "had deze versie al ✓"; ready(); }
     else if (m.t === "done") { row.state = "klaar ✓"; ready(); }
     else if (m.t === "st") row.follow = !!m.follow;
-    else if (m.t === "ans") row.answers[m.hs] = !!m.ok;
+    else if (m.t === "ans") { row.answers[m.hs] = !!m.ok; if (!m.ok && m.conf === "Zeker") row.miss = (row.miss || 0) + 1; }
     renderQConns();
   });
   conn.on("close", () => { row.alive = false; if (!row.ready) row.state = "verbinding verbroken"; renderQConns(); });
@@ -3648,10 +3895,10 @@ $("#qCodeIn").addEventListener("input", e => { const v = e.target.value.toUpperC
 function render() {
   renderHeader();
   if (screen !== "app" || !tour) return;
-  renderSide(); renderMarkers(); renderGuideSide(); renderGuideBar(); renderStart(); renderEmpty(); renderBackup(); renderVbar();
+  renderDock(); renderSide(); renderMarkers(); renderGuideSide(); renderGuideBar(); renderStart(); renderEmpty(); renderBackup(); renderVbar();
   if (!$("#card").hidden || renderer.xr.isPresenting) $("#vrBig").hidden = true;
   $("#hudName").textContent = cur?.name || "";
-  $("#hudMeta").hidden = !cur;
+  $("#hudMeta").hidden = !cur || (mode === "view" && !M);
   const q = tour.scenes.flatMap(s => s.hotspots).filter(h => h.type === "quiz");
   const done = q.filter(h => h.id in answers), good = done.filter(h => answers[h.id]);
   $("#hudScore").hidden = !done.length; $("#hudScore").textContent = `Vragen: ${good.length} van ${q.length} juist`;

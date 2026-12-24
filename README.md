@@ -16,13 +16,17 @@ Soorten icoontjes: info (tekst, foto of plan), vraag (meerkeuze), ga naar (ander
 
 ## Gebruik
 
-1. Open de app en kies op het startscherm een modus: **Nieuw…** of **Demo bekijken**.
+1. Open de app en kies op het startscherm een modus: **Nieuw…** of **Bekijk de demo**.
 2. Voeg je foto's, video's of IFC-bestand toe (kiezen of slepen).
 3. Klik in het beeld om een icoontje te plaatsen en vul de tekst in.
 4. Klik op **Exporteren**:
    - rondleiding en BIM-model: één `.html`-bestand;
    - 360°-video: een `.zip` met `index.html` en de map `videos`.
 5. Het geëxporteerde bestand is tegelijk de viewer voor studenten en je back-up. Verder bewerken kan via **Bestand openen…** op het startscherm.
+
+## Vragen: hoe zeker ben je?
+
+Bij een vraag kiest de student een antwoord en duidt hij of zij aan hoe zeker het is: **Gok**, **Twijfel** of **Zeker**. Daarna verschijnen het juiste antwoord en de uitleg. Vragen die fout waren of waarbij de student twijfelde, komen terug via **Herhaal vragen**. Het eerste antwoord telt voor de score. In een samen-les ziet de docent per student ook hoeveel antwoorden zeker maar fout waren.
 
 Je projecten worden automatisch in je eigen browser bewaard (IndexedDB). Er gaat niets naar een server. Exporteer daarom regelmatig.
 
