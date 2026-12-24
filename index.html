@@ -239,7 +239,7 @@ aside:not(.flow) .scenes > .hint{grid-column:1/-1}
 .card{position:absolute;inset:0;display:grid;place-items:center;background:var(--veil);padding:16px;z-index:5}
 .card>div{background:var(--panel);color:var(--fg);border-radius:6px;max-width:480px;width:100%;max-height:100%;overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .card.side{inset:auto 12px 12px auto;top:12px;display:block;background:none;padding:0;pointer-events:none;width:min(400px,42%)}
-.card.side>div{pointer-events:auto;max-height:100%}
+.card.side>div{pointer-events:auto;box-sizing:border-box;max-height:100%}
 .stage.hasvbar .card.side{bottom:84px}
 @media (max-width:640px){.card.side{inset:auto 8px 8px 8px;top:auto;width:auto;max-height:46%}.card.side>div{max-width:none}}
 .mk.open .dot{outline:3px solid #f07a2a;outline-offset:3px;animation:gpulse 1.4s ease-out infinite}
