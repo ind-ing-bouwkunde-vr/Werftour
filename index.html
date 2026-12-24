@@ -404,6 +404,10 @@ label.f input,label.f textarea,label.f select,.ans input:not([type=radio]){font-
 .tile{display:grid;grid-template-columns:104px 1fr;align-items:center;text-align:left;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--panel);overflow:hidden;cursor:pointer;min-height:84px}
 .tile:hover{border-color:var(--fg)}
 .tile img{width:104px;height:100%;min-height:84px;object-fit:cover;display:block}
+.ic{display:block;fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.tile .ic{width:44px;height:44px;padding:20px 24px;box-sizing:content-box}
+.tile:has(.ic){grid-template-columns:92px 1fr;background:linear-gradient(90deg,var(--accent-soft) 92px,var(--panel) 92px)}
+.prow .th:has(.ic){display:grid;place-items:center;background:var(--accent-soft)}.prow .ic{width:30px;height:30px}
 .tile span{padding:10px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .tile b{font-size:16px;font-weight:650}.tile small{font-size:13px;line-height:1.3;color:var(--muted)}
 .tile.big{grid-template-columns:1fr;align-content:start}
@@ -548,9 +552,9 @@ main.viewing .bim{bottom:84px}
         <section class="pane" id="pane-projecten">
           <h1>Nieuw project</h1>
           <div class="tiles">
-            <button class="tile" id="newTour"><img src="beeld/foto.jpg" alt="" loading="lazy"><span><b>360°-foto's</b><small>Rondleiding met eigen foto's (JPG 2:1)</small></span></button>
-            <button class="tile" id="newVideo"><img src="beeld/video.jpg" alt="" loading="lazy"><span><b>360°-video</b><small>Gefilmd bezoek (MP4, H.264)</small></span></button>
-            <button class="tile" id="newBim"><img src="beeld/bim.jpg" alt="" loading="lazy"><span><b>BIM-model</b><small>Rondlopen in je IFC-bestand</small></span></button>
+            <button class="tile" id="newTour"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11c12 4 26 4 38 0v26c-12-4-26-4-38 0z"/><path d="M5.500 32l11-11 9 9 6-6 11 10"/><circle cx="32" cy="18.500" r="2.500"/></svg><span><b>360°-foto's</b><small>Rondleiding met eigen foto's (JPG 2:1)</small></span></button>
+            <button class="tile" id="newVideo"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="28" height="24" rx="3"/><path d="M32 21l12-7v20l-12-7"/><path d="M14.500 18.500v11l9-5.500z"/></svg><span><b>360°-video</b><small>Gefilmd bezoek (MP4, H.264)</small></span></button>
+            <button class="tile" id="newBim"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 9v20l-17 9-17-9V14z"/><path d="M7 14l17 9 17-9M24 23v20"/><path d="M12.500 26l6 3.200v6l-6-3.200zM35.500 26l-6 3.200v6l6-3.200z"/></svg><span><b>BIM-model</b><small>Rondlopen in je IFC-bestand</small></span></button>
           </div>
           <div class="ph"><h2>Mijn projecten</h2><span class="hint">Bewaard in deze browser. Exporteer regelmatig als back-up.</span></div>
           <div class="plist" id="projList"></div>
@@ -2094,8 +2098,8 @@ async function renderHome() {
   if (!metas.length) { el.innerHTML = '<div class="pempty">Nog geen projecten. Kies hierboven wat je wil maken, of bekijk eerst een voorbeeld.</div>'; return; }
   for (const m of metas) {
     const row = document.createElement("div"); row.className = "prow";
-    row.innerHTML = `<img class="th" alt=""><div style="min-width:0"><b></b><small></small></div><div class="acts"><button class="btn small primary">Openen</button><span class="dw"><button class="btn small danger">Verwijderen</button></span></div>`;
-    row.querySelector("img").src = m.thumb || `beeld/${m.kind === "bim" || m.kind === "video" ? m.kind : "foto"}.jpg`;
+    row.innerHTML = `${m.thumb ? '<img class="th" alt="">' : `<span class="th">${$("#" + ({ bim: "newBim", video: "newVideo" }[m.kind] || "newTour") + " svg").outerHTML}</span>`}<div style="min-width:0"><b></b><small></small></div><div class="acts"><button class="btn small primary">Openen</button><span class="dw"><button class="btn small danger">Verwijderen</button></span></div>`;
+    if (m.thumb) row.querySelector("img").src = m.thumb;
     row.querySelector("b").textContent = m.name || "Zonder naam";
     const unit = m.kind === "bim" ? (m.scenes === 1 ? "model" : "modellen") : m.kind === "video" ? (m.scenes === 1 ? "video" : "video's") : "standpunten";
     row.querySelector("small").textContent = `${kindLabel(m.kind)} · ${m.scenes} ${unit} · bewerkt ${ago(m.updated)} · ${fmtMB(m.size * 0.75 + (m.videoSize || 0))}`;
